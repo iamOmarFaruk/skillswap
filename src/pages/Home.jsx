@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom';
+import { useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
-import { Autoplay, Pagination, Navigation } from 'swiper/modules';
+import { Autoplay, Pagination } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/pagination';
-import 'swiper/css/navigation';
 import { skillsData, topProviders } from '../data/skillsData';
 
 const Home = () => {
@@ -12,22 +12,66 @@ const Home = () => {
     {
       id: 1,
       title: "Learn New Skills Locally",
+      focus: "Skills",
       subtitle: "Connect with expert instructors in your community",
       image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1200&h=600&fit=crop",
     },
     {
       id: 2,
       title: "Share Your Expertise",
+      focus: "Expertise",
       subtitle: "Teach what you love and earn while doing it",
       image: "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=1200&h=600&fit=crop",
     },
     {
       id: 3,
       title: "Build Your Community",
+      focus: "Community",
       subtitle: "Exchange skills, make connections, grow together",
       image: "https://images.unsplash.com/photo-1531482615713-2afd69097998?w=1200&h=600&fit=crop",
     }
   ];
+
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const renderTitleWithUnderline = (title, focus) => {
+    if (!focus) return title;
+    const parts = title.split(new RegExp(`(${focus})`, 'i'));
+    return (
+      <>
+        {parts.map((part, i) => {
+          const isFocus = part.toLowerCase() === focus.toLowerCase();
+          if (!isFocus) return <span key={i}>{part}</span>;
+          return (
+            <span key={i} className="relative inline-block">
+              <span className="relative z-10">{part}</span>
+              {/* Curly underline */}
+              <svg
+                viewBox="0 0 120 12"
+                preserveAspectRatio="none"
+                className="absolute left-0 right-0 -bottom-2 w-full h-3"
+                aria-hidden="true"
+              >
+                <path
+                  d="M2,10 C15,2 25,12 40,6 C55,0 65,12 80,6 C95,0 105,12 118,4"
+                  fill="none"
+                  stroke="url(#grad)"
+                  strokeWidth="3"
+                  strokeLinecap="round"
+                />
+                <defs>
+                  <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stopColor="#34d399" />
+                    <stop offset="100%" stopColor="#10b981" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </span>
+          );
+        })}
+      </>
+    );
+  };
 
   return (
     <div className="bg-slate-900">
@@ -35,16 +79,16 @@ const Home = () => {
       {/* Hero Section */}
       <section className="relative mb-12 md:mb-16">
         <Swiper
-          modules={[Autoplay, Pagination, Navigation]}
+          modules={[Autoplay, Pagination]}
           spaceBetween={0}
           slidesPerView={1}
           autoplay={{ delay: 4000, disableOnInteraction: false }}
           pagination={{ clickable: true }}
-          navigation={true}
           loop={true}
-          className="h-[400px] md:h-[550px]"
+          className="h-[400px] md:h-[550px] hero-swiper"
+          onSlideChange={(swiper) => setActiveIndex(swiper.realIndex)}
         >
-          {heroSlides.map((slide) => (
+          {heroSlides.map((slide, index) => (
             <SwiperSlide key={slide.id}>
               <div className="relative h-full">
                 <img 
@@ -53,14 +97,32 @@ const Home = () => {
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute inset-0 bg-black/60 flex items-center justify-center">
-                  <div className="text-center px-4 max-w-4xl" data-aos="fade-up">
-                    <h1 className="text-4xl md:text-6xl font-bold text-white mb-4">
-                      {slide.title}
+                  <div className="text-center px-4 max-w-4xl">
+                    <h1
+                      className="text-3xl sm:text-4xl md:text-6xl font-bold text-white mb-4 hero-anim"
+                      style={{
+                        animationName: activeIndex === index ? 'slideUp' : 'none',
+                        animationDelay: '100ms',
+                      }}
+                    >
+                      {renderTitleWithUnderline(slide.title, slide.focus)}
                     </h1>
-                    <p className="text-xl md:text-2xl text-gray-300 mb-8">
+                    <p
+                      className="text-lg sm:text-xl md:text-2xl text-gray-300 mb-8 hero-anim"
+                      style={{
+                        animationName: activeIndex === index ? 'slideUp' : 'none',
+                        animationDelay: '450ms',
+                      }}
+                    >
                       {slide.subtitle}
                     </p>
-                    <button className="bg-emerald-500 hover:bg-emerald-600 text-white px-8 py-3.5 rounded-lg font-semibold text-lg transition">
+                    <button
+                      className="bg-emerald-500 hover:bg-emerald-600 text-white px-8 py-3.5 rounded-lg font-semibold text-lg transition hero-anim inline-flex items-center justify-center"
+                      style={{
+                        animationName: activeIndex === index ? 'slideUp' : 'none',
+                        animationDelay: '800ms',
+                      }}
+                    >
                       Get Started
                     </button>
                   </div>

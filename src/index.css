@@ -1,2 +1,43 @@
 @import "tailwindcss";
 @plugin "daisyui";
+
+/* Hero Swiper custom pagination bullets */
+.hero-swiper .swiper-pagination-bullet {
+  width: 10px;
+  height: 10px;
+  background: transparent;
+  border: 2px solid #10b981; /* emerald-500 ring */
+  opacity: 1; /* show full color, no fading */
+  margin: 0 6px !important;
+  transition: transform 200ms ease, background-color 200ms ease, border-color 200ms ease;
+}
+
+.hero-swiper .swiper-pagination-bullet-active {
+  background-color: #10b981; /* filled green */
+  border-color: #34d399; /* lighter emerald ring */
+  transform: scale(1.6); /* bigger active item */
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.25); /* subtle outer glow */
+}
+
+/* Center pagination a bit higher from bottom if needed */
+.hero-swiper .swiper-pagination {
+  bottom: 16px !important;
+}
+
+/* Sequential slide-up animation for hero content */
+@keyframes slideUp {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.hero-anim {
+  animation-duration: 1100ms;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  animation-fill-mode: both;
+}
