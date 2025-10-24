@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import PageTitle from '../components/PageTitle';
 import { useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, Pagination } from 'swiper/modules';
@@ -75,6 +76,7 @@ const Home = () => {
 
   return (
     <div className="bg-slate-900">
+      <PageTitle title="Home" />
       
       {/* Hero Section */}
       <section className="relative mb-12 md:mb-16">

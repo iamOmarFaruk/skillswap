@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import PageTitle from '../components/PageTitle';
 import { Link } from 'react-router-dom';
 import { useSpring, animated } from '@react-spring/web';
 
@@ -21,6 +22,7 @@ const Register = () => {
 
   return (
     <div className="min-h-screen bg-slate-900 flex items-center justify-center py-8 md:py-12 px-4">
+      <PageTitle title="Register" />
       <div className="container mx-auto max-w-6xl w-full grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12">
         
         {/* Left Side */}

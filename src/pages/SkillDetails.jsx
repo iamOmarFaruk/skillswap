@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import { skillsData } from '../data/skillsData';
+import PageTitle from '../components/PageTitle';
 
 const SkillDetails = () => {
   const { id } = useParams();
@@ -47,6 +48,7 @@ const SkillDetails = () => {
 
   return (
     <div className="min-h-screen bg-slate-900 py-8 md:py-12">
+      <PageTitle title={`${skill.name}`} />
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
         
         {/* Back Button */}

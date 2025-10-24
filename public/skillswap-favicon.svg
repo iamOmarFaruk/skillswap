@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+  </defs>
+  <rect rx="96" ry="96" width="512" height="512" fill="url(#g)"/>
+  <g fill="#ffffff" transform="translate(0,14)">
+    <path d="M176 312c0-22.091 17.909-40 40-40h80c13.255 0 24-10.745 24-24s-10.745-24-24-24h-80c-44.183 0-80-35.817-80-80s35.817-80 80-80h120c13.255 0 24 10.745 24 24s-10.745 24-24 24H216c-17.673 0-32 14.327-32 32s14.327 32 32 32h80c44.183 0 80 35.817 80 80s-35.817 80-80 80H216c-13.255 0-24-10.745-24-24s10.745-24 24-24h80c17.673 0 32-14.327 32-32s-14.327-32-32-32h-80c-22.091 0-40 17.909-40 40 0 13.255-10.745 24-24 24s-24-10.745-24-24z"/>
+    <text x="256" y="355" text-anchor="middle" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="220" font-weight="700">S</text>
+  </g>
+</svg>
+

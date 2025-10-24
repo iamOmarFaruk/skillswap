@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import PageTitle from '../components/PageTitle';
 import toast from 'react-hot-toast';
 
 const Profile = () => {
@@ -37,6 +38,7 @@ const Profile = () => {
 
   return (
     <div className="min-h-screen bg-slate-900 py-8 md:py-12">
+      <PageTitle title="Profile" />
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
         
         {/* Profile Header */}
