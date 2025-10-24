@@ -116,15 +116,16 @@ const Home = () => {
                     >
                       {slide.subtitle}
                     </p>
-                    <button
-                      className="bg-emerald-500 hover:bg-emerald-600 text-white px-8 py-3.5 rounded-lg font-semibold text-lg transition hero-anim inline-flex items-center justify-center"
+                    <Link
+                      to="/register"
+                      className="bg-emerald-500 hover:bg-emerald-600 text-white px-8 py-3.5 rounded-lg font-semibold text-lg transition hero-anim inline-flex items-center justify-center cursor-pointer"
                       style={{
                         animationName: activeIndex === index ? 'slideUp' : 'none',
                         animationDelay: '800ms',
                       }}
                     >
                       Get Started
-                    </button>
+                    </Link>
                   </div>
                 </div>
               </div>
