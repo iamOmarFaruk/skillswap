@@ -1,10 +1,12 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 
 const Navbar = () => {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [showDropdown, setShowDropdown] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [isVisible, setIsVisible] = useState(true);
+  const [lastScrollY, setLastScrollY] = useState(0);
   const location = useLocation();
   
   // This will be replaced with real Firebase auth later
@@ -20,10 +22,39 @@ const Navbar = () => {
     setMobileOpen(false);
   };
 
+  useEffect(() => {
+    const controlNavbar = () => {
+      const currentScrollY = window.scrollY;
+
+      if (currentScrollY < 50) {
+        // Always show navbar at the top
+        setIsVisible(true);
+      } else if (currentScrollY > lastScrollY) {
+        // Scrolling down - hide navbar
+        setIsVisible(false);
+      } else {
+        // Scrolling up - show navbar
+        setIsVisible(true);
+      }
+
+      setLastScrollY(currentScrollY);
+    };
+
+    window.addEventListener('scroll', controlNavbar);
+
+    return () => {
+      window.removeEventListener('scroll', controlNavbar);
+    };
+  }, [lastScrollY]);
+
   return (
-    <nav className="bg-slate-900 border-b border-slate-800 sticky top-0 z-50 shadow-lg">
-      <div className="container max-w-7xl mx-auto">
-        <div className="flex justify-between items-center h-16">
+    <nav 
+      className={`bg-slate-900 border-b border-slate-800 fixed top-0 left-0 right-0 z-50 shadow-lg py-2 transition-transform duration-300 ${
+        isVisible ? 'translate-y-0' : '-translate-y-full'
+      }`}
+    >
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
+        <div className="relative z-50 flex justify-between items-center h-16">
           
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2 group">
@@ -61,10 +92,10 @@ const Navbar = () => {
                 </Link>
                 <Link
                   to="/register"
-                  className={`font-medium transition-all duration-300 px-3 py-2 rounded-lg ${
+                  className={`font-semibold transition-all duration-300 px-4 py-2 rounded-lg shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 ${
                     location.pathname === '/register'
-                      ? 'text-emerald-500 bg-emerald-500/10'
-                      : 'text-gray-300 hover:text-white hover:bg-slate-800'
+                      ? 'bg-emerald-600 text-white'
+                      : 'bg-emerald-500 text-white hover:bg-emerald-600'
                   }`}
                 >
                   Sign Up
@@ -142,9 +173,12 @@ const Navbar = () => {
         </div>
       </div>
       {/* Mobile Menu Dropdown */}
-      {mobileOpen && (
-        <div className="md:hidden border-t border-slate-800">
-          <div className="container max-w-7xl mx-auto py-3 flex flex-col gap-3">
+      <div
+        className={`md:hidden absolute top-full left-0 right-0 z-40 border-t border-slate-800 bg-slate-900 overflow-hidden transition-all duration-300 ease-out ${
+          mobileOpen ? 'opacity-100 translate-y-0 max-h-[80vh]' : 'opacity-0 -translate-y-2 max-h-0 pointer-events-none'
+        }`}
+      >
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl py-3 flex flex-col gap-3">
             <Link
               to="/"
               onClick={() => setMobileOpen(false)}
@@ -203,9 +237,8 @@ const Navbar = () => {
                 </button>
               </>
             )}
-          </div>
         </div>
-      )}
+      </div>
     </nav>
   );
 };
