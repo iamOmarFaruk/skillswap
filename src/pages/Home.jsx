@@ -1,0 +1,271 @@
+import { Link } from 'react-router-dom';
+import { Swiper, SwiperSlide } from 'swiper/react';
+import { Autoplay, Pagination, Navigation } from 'swiper/modules';
+import 'swiper/css';
+import 'swiper/css/pagination';
+import 'swiper/css/navigation';
+import { skillsData, topProviders } from '../data/skillsData';
+
+const Home = () => {
+  
+  const heroSlides = [
+    {
+      id: 1,
+      title: "Learn New Skills Locally",
+      subtitle: "Connect with expert instructors in your community",
+      image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1200&h=600&fit=crop",
+    },
+    {
+      id: 2,
+      title: "Share Your Expertise",
+      subtitle: "Teach what you love and earn while doing it",
+      image: "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=1200&h=600&fit=crop",
+    },
+    {
+      id: 3,
+      title: "Build Your Community",
+      subtitle: "Exchange skills, make connections, grow together",
+      image: "https://images.unsplash.com/photo-1531482615713-2afd69097998?w=1200&h=600&fit=crop",
+    }
+  ];
+
+  return (
+    <div className="bg-slate-900">
+      
+      {/* Hero Section */}
+      <section className="relative mb-12 md:mb-16">
+        <Swiper
+          modules={[Autoplay, Pagination, Navigation]}
+          spaceBetween={0}
+          slidesPerView={1}
+          autoplay={{ delay: 4000, disableOnInteraction: false }}
+          pagination={{ clickable: true }}
+          navigation={true}
+          loop={true}
+          className="h-[400px] md:h-[550px]"
+        >
+          {heroSlides.map((slide) => (
+            <SwiperSlide key={slide.id}>
+              <div className="relative h-full">
+                <img 
+                  src={slide.image} 
+                  alt={slide.title}
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-black/60 flex items-center justify-center">
+                  <div className="text-center px-4 max-w-4xl" data-aos="fade-up">
+                    <h1 className="text-4xl md:text-6xl font-bold text-white mb-4">
+                      {slide.title}
+                    </h1>
+                    <p className="text-xl md:text-2xl text-gray-300 mb-8">
+                      {slide.subtitle}
+                    </p>
+                    <button className="bg-emerald-500 hover:bg-emerald-600 text-white px-8 py-3.5 rounded-lg font-semibold text-lg transition">
+                      Get Started
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </SwiperSlide>
+          ))}
+        </Swiper>
+      </section>
+
+      {/* Popular Skills */}
+      <section className="py-12 md:py-16">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
+          <div className="text-center mb-12" data-aos="fade-up">
+            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
+              Popular <span className="text-emerald-500">Skills</span>
+            </h2>
+            <p className="text-gray-400 text-lg">Discover trending skills in your community</p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {skillsData.map((skill, index) => (
+              <div 
+                key={skill.id}
+                className="bg-slate-800 rounded-xl overflow-hidden hover:scale-105 transition-transform duration-300 border border-slate-700 hover:border-emerald-500"
+                data-aos="fade-up"
+                data-aos-delay={index * 100}
+              >
+                <div className="relative h-48">
+                  <img 
+                    src={skill.image} 
+                    alt={skill.name}
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute top-3 right-3 bg-emerald-500 text-white px-3 py-1 rounded-full font-semibold text-sm">
+                    ${skill.price}/hr
+                  </div>
+                </div>
+                
+                <div className="p-5">
+                  <span className="bg-slate-700 text-emerald-400 px-3 py-1 rounded-full text-xs font-medium">
+                    {skill.category}
+                  </span>
+                  
+                  <h3 className="text-xl font-bold text-white mt-3 mb-2">
+                    {skill.name}
+                  </h3>
+                  
+                  <div className="flex items-center mb-3">
+                    <div className="flex text-yellow-400 text-sm">
+                      {'★'.repeat(Math.floor(skill.rating))}
+                      {'☆'.repeat(5 - Math.floor(skill.rating))}
+                    </div>
+                    <span className="text-white ml-2 font-semibold">{skill.rating}</span>
+                    <span className="text-gray-400 ml-2 text-sm">({skill.reviews})</span>
+                  </div>
+                  
+                  <p className="text-gray-400 text-sm mb-4 line-clamp-2">
+                    {skill.description}
+                  </p>
+                  
+                  <Link 
+                    to={`/skill/${skill.id}`}
+                    className="block w-full bg-emerald-500 hover:bg-emerald-600 text-white text-center py-2.5 rounded-lg font-semibold transition-colors"
+                  >
+                    View Details
+                  </Link>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Top Providers */}
+      <section className="bg-slate-800 py-12 md:py-16">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
+          <div className="text-center mb-12" data-aos="fade-up">
+            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
+              Top Rated <span className="text-emerald-500">Providers</span>
+            </h2>
+            <p className="text-gray-400 text-lg">Learn from the best in your community</p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {topProviders.map((provider, index) => (
+              <div 
+                key={provider.id}
+                className="bg-slate-900 rounded-xl p-6 text-center hover:scale-105 transition-transform duration-300 border border-slate-700 hover:border-emerald-500"
+                data-aos="fade-up"
+                data-aos-delay={index * 100}
+              >
+                <img 
+                  src={provider.image} 
+                  alt={provider.name}
+                  className="w-24 h-24 rounded-full mx-auto mb-4 border-4 border-emerald-500"
+                />
+                <h3 className="text-xl font-bold text-white mb-2">{provider.name}</h3>
+                <p className="text-emerald-400 font-semibold mb-2">{provider.specialty}</p>
+                
+                <div className="flex items-center justify-center mb-2">
+                  <div className="flex text-yellow-400 text-sm">
+                    {'★'.repeat(Math.floor(provider.rating))}
+                  </div>
+                  <span className="text-white ml-2 font-semibold">{provider.rating}</span>
+                </div>
+                
+                <p className="text-gray-400 text-sm mb-3">{provider.students} students</p>
+                <p className="text-gray-500 text-xs">{provider.skills}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* How It Works */}
+      <section className="py-12 md:py-16">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
+          <div className="text-center mb-16" data-aos="fade-up">
+            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
+              How It <span className="text-emerald-500">Works</span>
+            </h2>
+            <p className="text-gray-400 text-lg">Get started in three simple steps</p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+            {[
+              { step: 1, title: 'Browse Skills', desc: 'Explore hundreds of skills taught by local experts. Filter by category, price, and location.' },
+              { step: 2, title: 'Book a Session', desc: 'Choose your preferred time and book directly with the provider. Get instant confirmation.' },
+              { step: 3, title: 'Learn & Grow', desc: 'Attend your session, learn new skills, and rate your experience to help others.' }
+            ].map((item, index) => (
+              <div key={item.step} className="text-center" data-aos="fade-up" data-aos-delay={index * 100}>
+                <div className="w-20 h-20 bg-emerald-500 rounded-full flex items-center justify-center mx-auto mb-6 text-white text-3xl font-bold shadow-lg">
+                  {item.step}
+                </div>
+                <h3 className="text-2xl font-bold text-white mb-4">{item.title}</h3>
+                <p className="text-gray-400 leading-relaxed">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Success Stories */}
+      <section className="bg-gradient-to-br from-slate-800 to-slate-900 py-12 md:py-16">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
+          <div className="text-center mb-12" data-aos="fade-up">
+            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
+              Success <span className="text-emerald-500">Stories</span>
+            </h2>
+            <p className="text-gray-400 text-lg">What our community has to say</p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {[
+              { name: 'Sarah Johnson', role: 'Web Developer', img: 32, text: 'I learned web development from David and landed my dream job within 3 months. SkillSwap changed my life!' },
+              { name: 'Mike Rodriguez', role: 'Music Teacher', img: 15, text: 'As a guitar instructor, SkillSwap helped me connect with passionate students in my area. It\'s been amazing!' },
+              { name: 'Emily Chen', role: 'Yoga Enthusiast', img: 20, text: 'The yoga sessions I found through SkillSwap have transformed my physical and mental health. Highly recommend!' }
+            ].map((testimonial, index) => (
+              <div key={index} className="bg-slate-900 rounded-xl p-8 border border-slate-700 hover:border-slate-600 transition-colors" data-aos="fade-up" data-aos-delay={index * 100}>
+                <div className="flex text-yellow-400 mb-4 text-lg">
+                  {'★'.repeat(5)}
+                </div>
+                <p className="text-gray-300 mb-6 italic leading-relaxed">"{testimonial.text}"</p>
+                <div className="flex items-center">
+                  <img 
+                    src={`https://i.pravatar.cc/150?img=${testimonial.img}`} 
+                    alt={testimonial.name}
+                    className="w-12 h-12 rounded-full mr-4"
+                  />
+                  <div>
+                    <p className="text-white font-semibold">{testimonial.name}</p>
+                    <p className="text-gray-400 text-sm">{testimonial.role}</p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="py-12 md:py-16">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
+          <div 
+            className="bg-gradient-to-r from-emerald-500 to-green-500 rounded-2xl p-10 md:p-12 text-center"
+            data-aos="zoom-in"
+          >
+            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
+              Ready to Start Learning?
+            </h2>
+            <p className="text-white/90 text-lg mb-8 max-w-2xl mx-auto">
+              Join thousands of learners and instructors in your community. Start your journey today!
+            </p>
+            <Link 
+              to="/register"
+              className="inline-block bg-white hover:bg-gray-100 text-emerald-600 px-8 py-3.5 rounded-lg font-bold text-lg transition-colors shadow-lg"
+            >
+              Join SkillSwap Today
+            </Link>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+};
+
+export default Home;
