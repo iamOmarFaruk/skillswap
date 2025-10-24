@@ -74,15 +74,4 @@ src/
 └── index.css
 ```
 
-## Future Enhancements
 
-- Firebase authentication integration
-- Real-time booking system
-- Payment processing
-- User reviews and ratings
-- Messaging between users
-- Advanced search and filtering
-
-## License
-
-MIT License
