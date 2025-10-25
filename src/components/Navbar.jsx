@@ -1,23 +1,18 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
 
 const Navbar = () => {
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const { user, logout } = useAuth();
+  const isLoggedIn = !!user;
   const [showDropdown, setShowDropdown] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
   const [lastScrollY, setLastScrollY] = useState(0);
   const location = useLocation();
   
-  // This will be replaced with real Firebase auth later
-  const mockUser = {
-    displayName: "John Doe",
-    photoURL: "https://i.pravatar.cc/150?img=68",
-    email: "john.doe@example.com"
-  };
-
   const handleLogout = () => {
-    setIsLoggedIn(false);
+    logout();
     setShowDropdown(false);
     setMobileOpen(false);
   };
@@ -149,16 +144,16 @@ const Navbar = () => {
               onMouseLeave={() => setShowDropdown(false)}
             >
               <img
-                src={mockUser.photoURL}
-                alt={mockUser.displayName}
+                src={user?.photoURL || 'https://i.pravatar.cc/150?img=68'}
+                alt={user?.displayName || user?.email || 'User'}
                 className="w-10 h-10 rounded-full border-2 border-emerald-500 cursor-pointer hover:border-emerald-400 transition-all duration-300 hover:scale-110"
               />
 
               {showDropdown && (
                 <div className="absolute right-0 mt-2 w-48 bg-slate-800 rounded-lg shadow-xl border border-slate-700 animate__animated animate__fadeIn animate__faster">
                   <div className="p-3 border-b border-slate-700">
-                    <p className="text-white font-semibold text-sm">{mockUser.displayName}</p>
-                    <p className="text-gray-400 text-xs">{mockUser.email}</p>
+                    <p className="text-white font-semibold text-sm">{user?.displayName || 'User'}</p>
+                    <p className="text-gray-400 text-xs">{user?.email}</p>
                   </div>
                   <Link
                     to="/profile"

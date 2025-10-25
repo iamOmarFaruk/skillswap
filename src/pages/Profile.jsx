@@ -1,18 +1,34 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import PageTitle from '../components/PageTitle';
 import toast from 'react-hot-toast';
+import { useAuth } from '../context/AuthContext';
 
 const Profile = () => {
   const [isEditing, setIsEditing] = useState(false);
+  const { user } = useAuth();
   const [userData, setUserData] = useState({
-    name: 'John Doe',
-    email: 'john.doe@example.com',
-    photoURL: 'https://i.pravatar.cc/300?img=68',
-    phone: '+1 (555) 123-4567',
-    location: 'New York, NY',
-    bio: 'Passionate learner and skilled instructor. Love teaching guitar and web development.',
-    joinDate: 'January 2024'
+    name: '',
+    email: '',
+    photoURL: '',
+    phone: '',
+    location: '',
+    bio: '',
+    joinDate: ''
   });
+
+  useEffect(() => {
+    if (user) {
+      const date = new Date(user.metadata?.creationTime || Date.now());
+      const joinDate = date.toLocaleString('en-US', { month: 'long', year: 'numeric' });
+      setUserData((prev) => ({
+        ...prev,
+        name: user.displayName || 'User',
+        email: user.email || '',
+        photoURL: user.photoURL || 'https://i.pravatar.cc/300?img=68',
+        joinDate,
+      }));
+    }
+  }, [user]);
 
   const handleUpdate = () => {
     if (isEditing) {

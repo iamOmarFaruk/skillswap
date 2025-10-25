@@ -1,22 +1,48 @@
 import { useState } from 'react';
 import PageTitle from '../components/PageTitle';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useSpring, animated } from '@react-spring/web';
 import { FaGoogle } from 'react-icons/fa';
+import { useAuth } from '../context/AuthContext';
+import toast from 'react-hot-toast';
 
 const Login = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const { login, loginWithGoogle } = useAuth();
+  const navigate = useNavigate();
 
   const formAnimation = useSpring({
     from: { opacity: 0, transform: 'translateY(50px)' },
     to: { opacity: 1, transform: 'translateY(0px)' }
   });
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // Firebase auth will go here
-    console.log('Login:', { email, password });
+    try {
+      setSubmitting(true);
+      await login(email, password);
+      toast.success('Logged in successfully');
+      navigate('/');
+    } catch (err) {
+      toast.error(err?.message || 'Login failed');
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleGoogle = async () => {
+    try {
+      setSubmitting(true);
+      await loginWithGoogle();
+      toast.success('Logged in with Google');
+      navigate('/');
+    } catch (err) {
+      toast.error(err?.message || 'Google sign-in failed');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -107,9 +133,10 @@ const Login = () => {
 
             <button
               type="submit"
-              className="w-full bg-emerald-500 hover:bg-emerald-600 text-white py-3 rounded-lg font-bold text-lg transition"
+              disabled={submitting}
+              className="w-full bg-emerald-500 hover:bg-emerald-600 disabled:opacity-70 disabled:cursor-not-allowed text-white py-3 rounded-lg font-bold text-lg transition"
             >
-              Login
+              {submitting ? 'Logging in...' : 'Login'}
             </button>
           </form>
 
@@ -126,7 +153,9 @@ const Login = () => {
             <div className="mt-6 grid grid-cols-1 gap-4">
               <button
                 aria-label="Login with Google"
-                className="w-full px-4 py-3 rounded-lg font-semibold text-base transition flex items-center justify-center gap-3 text-gray-300 hover:text-white hover:bg-slate-800 border border-slate-700"
+                onClick={handleGoogle}
+                disabled={submitting}
+                className="w-full px-4 py-3 rounded-lg font-semibold text-base transition flex items-center justify-center gap-3 text-gray-300 hover:text-white hover:bg-slate-800 border border-slate-700 disabled:opacity-70 disabled:cursor-not-allowed"
               >
                 <FaGoogle className="w-5 h-5" aria-hidden="true" />
                 <span>Login with Google</span>

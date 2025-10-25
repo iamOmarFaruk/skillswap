@@ -1,24 +1,55 @@
 import { useState } from 'react';
 import PageTitle from '../components/PageTitle';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useSpring, animated } from '@react-spring/web';
 import { FaGoogle } from 'react-icons/fa';
+import { useAuth } from '../context/AuthContext';
+import toast from 'react-hot-toast';
 
 const Register = () => {
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
+  const [photoURL, setPhotoURL] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const { register, loginWithGoogle } = useAuth();
+  const navigate = useNavigate();
 
   const formAnimation = useSpring({
     from: { opacity: 0, transform: 'translateY(50px)' },
     to: { opacity: 1, transform: 'translateY(0px)' }
   });
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // Firebase auth will go here
-    console.log('Register:', { fullName, email, password });
+    if (password !== confirmPassword) {
+      toast.error("Passwords don't match");
+      return;
+    }
+    try {
+      setSubmitting(true);
+      await register({ fullName, email, password, photoURL: photoURL?.trim() || undefined });
+      toast.success('Account created');
+      navigate('/');
+    } catch (err) {
+      toast.error(err?.message || 'Registration failed');
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleGoogle = async () => {
+    try {
+      setSubmitting(true);
+      await loginWithGoogle();
+      toast.success('Signed up with Google');
+      navigate('/');
+    } catch (err) {
+      toast.error(err?.message || 'Google sign-in failed');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -74,6 +105,19 @@ const Register = () => {
                 className="w-full px-4 py-3 bg-slate-900 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-emerald-500 transition"
                 placeholder="John Doe"
                 required
+              />
+            </div>
+
+            <div>
+              <label className="block text-gray-300 mb-2 font-medium">
+                Profile Image URL (optional)
+              </label>
+              <input
+                type="url"
+                value={photoURL}
+                onChange={(e) => setPhotoURL(e.target.value)}
+                className="w-full px-4 py-3 bg-slate-900 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-emerald-500 transition"
+                placeholder="https://example.com/your-photo.jpg"
               />
             </div>
 
@@ -135,9 +179,10 @@ const Register = () => {
 
             <button
               type="submit"
-              className="w-full bg-emerald-500 hover:bg-emerald-600 text-white py-3 rounded-lg font-bold text-lg transition"
+              disabled={submitting}
+              className="w-full bg-emerald-500 hover:bg-emerald-600 disabled:opacity-70 disabled:cursor-not-allowed text-white py-3 rounded-lg font-bold text-lg transition"
             >
-              Create Account
+              {submitting ? 'Creating account...' : 'Create Account'}
             </button>
           </form>
 
@@ -154,7 +199,9 @@ const Register = () => {
             <div className="mt-6 grid grid-cols-1 gap-4">
               <button
                 aria-label="Sign up with Google"
-                className="w-full px-4 py-3 rounded-lg font-semibold text-base transition flex items-center justify-center gap-3 text-gray-300 hover:text-white hover:bg-slate-800 border border-slate-700"
+                onClick={handleGoogle}
+                disabled={submitting}
+                className="w-full px-4 py-3 rounded-lg font-semibold text-base transition flex items-center justify-center gap-3 text-gray-300 hover:text-white hover:bg-slate-800 border border-slate-700 disabled:opacity-70 disabled:cursor-not-allowed"
               >
                 <FaGoogle className="w-5 h-5" aria-hidden="true" />
                 <span>Sign up with Google</span>
