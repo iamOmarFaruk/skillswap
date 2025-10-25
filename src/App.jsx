@@ -14,6 +14,7 @@ import Register from './pages/Register';
 import Profile from './pages/Profile';
 import { DataProvider } from './context/DataContext';
 import Loader from './components/Loader';
+import ScrollToTop from './components/ScrollToTop';
 
 function App() {
   useEffect(() => {
@@ -29,6 +30,7 @@ function App() {
       <DataProvider>
         <div className="min-h-screen bg-slate-900 text-white">
           <Navbar />
+          <ScrollToTop />
           
           <main className="pt-20">
             <Suspense fallback={<div className="py-24"><Loader size={88} /></div>}>
