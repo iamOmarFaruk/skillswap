@@ -59,7 +59,7 @@ const Profile = () => {
         
         {/* Profile Header */}
         <div className="bg-slate-800 rounded-2xl p-8 md:p-12 border border-slate-700 mb-8" data-aos="fade-up">
-          <div className="flex flex-col md:flex-row items-center md:items-start gap-8">
+          <div className="flex flex-col md:flex-row items-start gap-8">
             
             <div className="relative">
               <img 
@@ -83,17 +83,19 @@ const Profile = () => {
               )}
             </div>
 
-            <div className="flex-1 text-left">
+            <div className="flex-1 w-full text-left">
               {!isEditing ? (
                 <>
-                  <h1 className="text-4xl font-bold text-white mb-2">{userData.name}</h1>
-                  <p className="text-gray-400 mb-4">{userData.email}</p>
-                  <div className="flex flex-wrap justify-start gap-4 mb-6 text-sm">
-                    <span className="text-gray-300">{userData.phone}</span>
-                    <span className="text-gray-300">{userData.location}</span>
-                    <span className="text-gray-300">Joined {userData.joinDate}</span>
-                  </div>
-                  <p className="text-gray-300">{userData.bio}</p>
+                  <h1 className="text-4xl font-bold text-white mb-1 text-left">{userData.name}</h1>
+                  <p className="text-gray-400 text-sm mb-3 text-left">Joined {userData.joinDate}</p>
+                  <p className="text-gray-400 mb-6 text-left">{userData.email}</p>
+                  {(userData.phone || userData.location) && (
+                    <div className="flex flex-wrap justify-start items-center gap-4 mb-6 text-sm text-left">
+                      {userData.phone && <span className="text-gray-300">{userData.phone}</span>}
+                      {userData.location && <span className="text-gray-300">{userData.location}</span>}
+                    </div>
+                  )}
+                  <p className="text-gray-300 text-left">{userData.bio}</p>
                 </>
               ) : (
                 <div className="space-y-4">
@@ -138,7 +140,7 @@ const Profile = () => {
 
             <button
               onClick={handleUpdate}
-              className={`${isEditing ? 'bg-emerald-500 hover:bg-emerald-600' : 'bg-slate-700 hover:bg-slate-600'} text-white px-8 py-2.5 rounded-lg font-semibold transition whitespace-nowrap`}
+              className={`${isEditing ? 'bg-emerald-500 hover:bg-emerald-600' : 'bg-slate-700 hover:bg-slate-600'} text-white px-8 py-2.5 rounded-lg font-semibold transition whitespace-nowrap self-start md:self-start`}
             >
               {isEditing ? 'Save Changes' : 'Update Profile'}
             </button>
