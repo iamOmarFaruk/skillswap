@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import PageTitle from '../components/PageTitle';
+import { useAuth } from '../context/AuthContext';
+import toast from 'react-hot-toast';
 
 const getEmailFromQuery = (search) => {
   const params = new URLSearchParams(search || '');
@@ -12,12 +14,14 @@ const isValidEmail = (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 const ForgotPassword = () => {
   const location = useLocation();
   const navigate = useNavigate();
+  const { sendPasswordReset } = useAuth();
 
   const emailFromState = location.state?.email || '';
   const emailFromQuery = useMemo(() => getEmailFromQuery(location.search), [location.search]);
 
   const [email, setEmail] = useState(emailFromState || emailFromQuery || '');
   const [errors, setErrors] = useState({});
+  const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
     // If navigation state/query changes (rare), keep email in sync when input is empty
@@ -26,7 +30,22 @@ const ForgotPassword = () => {
     }
   }, [email, emailFromState, emailFromQuery]);
 
-  const handleReset = (e) => {
+  const mapFirebaseResetError = (error) => {
+    const code = error?.code || '';
+    switch (code) {
+      case 'auth/missing-email':
+      case 'auth/invalid-email':
+        return { email: 'Please enter a valid email address' };
+      case 'auth/user-not-found':
+        return { email: 'No account found with this email' };
+      case 'auth/network-request-failed':
+        return { form: 'Network error. Try again.' };
+      default:
+        return { form: 'Unable to send reset email. Please try again.' };
+    }
+  };
+
+  const handleReset = async (e) => {
     e.preventDefault();
     const newErrors = {};
     if (!email.trim()) {
@@ -37,8 +56,16 @@ const ForgotPassword = () => {
     setErrors(newErrors);
     if (Object.keys(newErrors).length > 0) return;
 
-    // Redirect user to Gmail
-    window.location.href = 'https://mail.google.com/';
+    try {
+      setSubmitting(true);
+      await sendPasswordReset(email.trim());
+      toast.success('Password reset email sent');
+      window.location.href = 'https://mail.google.com/';
+    } catch (err) {
+      setErrors((prev) => ({ ...prev, ...mapFirebaseResetError(err) }));
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -85,9 +112,10 @@ const ForgotPassword = () => {
 
             <button
               type="submit"
-              className="w-full bg-emerald-500 hover:bg-emerald-600 text-white py-3 rounded-lg font-bold text-lg transition cursor-pointer"
+              disabled={submitting}
+              className="w-full bg-emerald-500 hover:bg-emerald-600 disabled:opacity-70 disabled:cursor-not-allowed text-white py-3 rounded-lg font-bold text-lg transition cursor-pointer"
             >
-              Reset Password
+              {submitting ? 'Sending...' : 'Reset Password'}
             </button>
           </form>
 

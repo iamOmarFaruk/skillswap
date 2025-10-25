@@ -8,6 +8,7 @@ import {
   signOut,
   updateProfile,
   deleteUser,
+  sendPasswordResetEmail,
 } from 'firebase/auth';
 
 const AuthContext = createContext(null);
@@ -79,8 +80,24 @@ export function AuthProvider({ children }) {
     setUser(null);
   };
 
+  const sendPasswordReset = async (email) => {
+    const sanitizedEmail = (email || '').trim();
+    if (!sanitizedEmail) throw new Error('auth/invalid-email');
+
+    // Optionally provide a continue URL back to the app after reset flow
+    const actionCodeSettings = {
+      url: `${window.location.origin}/login`,
+      handleCodeInApp: false,
+    };
+
+    await sendPasswordResetEmail(auth, sanitizedEmail, actionCodeSettings).catch((error) => {
+      // Re-throw to let UI map and display friendly message
+      throw error;
+    });
+  };
+
   const value = useMemo(
-    () => ({ user, loading, login, loginWithGoogle, register, logout, updateUserProfile, deleteAccount }),
+    () => ({ user, loading, login, loginWithGoogle, register, logout, updateUserProfile, deleteAccount, sendPasswordReset }),
     [user, loading]
   );
 
