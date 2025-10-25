@@ -13,6 +13,7 @@ import Login from './pages/Login';
 import Register from './pages/Register';
 import Profile from './pages/Profile';
 import NotFound from './pages/NotFound';
+import ForgotPassword from './pages/ForgotPassword';
 import { DataProvider } from './context/DataContext';
 import { useAuth } from './context/AuthContext';
 import Loader from './components/Loader';
@@ -62,6 +63,10 @@ function App() {
                       <SkillDetails />
                     </ProtectedRoute>
                   }
+                />
+                <Route
+                  path="/forgot-password"
+                  element={<ForgotPassword />}
                 />
                 <Route
                   path="/login"

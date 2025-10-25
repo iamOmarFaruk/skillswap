@@ -223,9 +223,16 @@ const Login = () => {
                 <input type="checkbox" className="w-4 h-4 rounded" />
                 <span className="ml-2 text-gray-400 text-sm">Remember me</span>
               </label>
-              <a href="#" className="text-emerald-500 hover:text-emerald-400 text-sm transition">
+              <button
+                type="button"
+                onClick={() => {
+                  const emailParam = email ? `?email=${encodeURIComponent(email)}` : '';
+                  navigate(`/forgot-password${emailParam}`, { state: { email } });
+                }}
+                className="text-emerald-500 hover:text-emerald-400 text-sm transition"
+              >
                 Forgot password?
-              </a>
+              </button>
             </div>
 
             <button
