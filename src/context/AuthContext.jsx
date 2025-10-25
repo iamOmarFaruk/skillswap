@@ -56,8 +56,24 @@ export function AuthProvider({ children }) {
     await signOut(auth);
   };
 
+  const updateUserProfile = async ({ displayName, photoURL }) => {
+    if (!auth.currentUser) throw new Error('No authenticated user');
+
+    const sanitizedName = (displayName || '').trim();
+    const sanitizedPhoto = (photoURL || '').trim();
+
+    await updateProfile(auth.currentUser, {
+      displayName: sanitizedName || null,
+      photoURL: sanitizedPhoto || null,
+    });
+
+    await auth.currentUser.reload();
+    setUser(auth.currentUser);
+    return auth.currentUser;
+  };
+
   const value = useMemo(
-    () => ({ user, loading, login, loginWithGoogle, register, logout }),
+    () => ({ user, loading, login, loginWithGoogle, register, logout, updateUserProfile }),
     [user, loading]
   );
 

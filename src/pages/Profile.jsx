@@ -5,14 +5,13 @@ import { useAuth } from '../context/AuthContext';
 
 const Profile = () => {
   const [isEditing, setIsEditing] = useState(false);
-  const { user } = useAuth();
+  const [saving, setSaving] = useState(false);
+  const [errors, setErrors] = useState({});
+  const { user, updateUserProfile } = useAuth();
   const [userData, setUserData] = useState({
     name: '',
     email: '',
     photoURL: '',
-    phone: '',
-    location: '',
-    bio: '',
     joinDate: ''
   });
 
@@ -30,11 +29,55 @@ const Profile = () => {
     }
   }, [user]);
 
-  const handleUpdate = () => {
-    if (isEditing) {
-      toast.success('Profile updated successfully!');
+  const sanitizeName = (value) => value.replace(/[\u0000-\u001F\u007F]/g, '').trim();
+  const isValidHttpUrl = (value) => {
+    try {
+      const u = new URL(value);
+      return u.protocol === 'http:' || u.protocol === 'https:';
+    } catch (_) {
+      return false;
     }
-    setIsEditing(!isEditing);
+  };
+
+  const validate = () => {
+    const newErrors = {};
+    const trimmedName = sanitizeName(userData.name || '');
+    const trimmedUrl = (userData.photoURL || '').trim();
+
+    if (!trimmedName) {
+      newErrors.name = 'Full name is required';
+    }
+
+    if (!trimmedUrl) {
+      newErrors.photoURL = 'Profile image URL is required';
+    } else if (!isValidHttpUrl(trimmedUrl)) {
+      newErrors.photoURL = 'Please enter a valid image URL (http or https)';
+    }
+
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+
+  const handleUpdate = async () => {
+    if (!isEditing) {
+      setIsEditing(true);
+      return;
+    }
+
+    if (!validate()) return;
+
+    try {
+      setSaving(true);
+      const displayName = sanitizeName(userData.name || '');
+      const photoURL = (userData.photoURL || '').trim();
+      await updateUserProfile({ displayName, photoURL });
+      toast.success('Profile updated successfully');
+      setIsEditing(false);
+    } catch (err) {
+      toast.error(err?.message || 'Failed to update profile');
+    } finally {
+      setSaving(false);
+    }
   };
 
   const stats = [
@@ -73,14 +116,6 @@ const Profile = () => {
                 }}
                 className="w-32 h-32 md:w-40 md:h-40 rounded-full border-4 border-emerald-500 object-cover"
               />
-              {isEditing && (
-                <button className="absolute bottom-2 right-2 bg-emerald-500 text-white p-3 rounded-full hover:bg-emerald-600 transition">
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
-                  </svg>
-                </button>
-              )}
             </div>
 
             <div className="flex-1 w-full text-left">
@@ -89,60 +124,54 @@ const Profile = () => {
                   <h1 className="text-4xl font-bold text-white mb-1 text-left">{userData.name}</h1>
                   <p className="text-gray-400 text-sm mb-3 text-left">Joined {userData.joinDate}</p>
                   <p className="text-gray-400 mb-6 text-left">{userData.email}</p>
-                  {(userData.phone || userData.location) && (
-                    <div className="flex flex-wrap justify-start items-center gap-4 mb-6 text-sm text-left">
-                      {userData.phone && <span className="text-gray-300">{userData.phone}</span>}
-                      {userData.location && <span className="text-gray-300">{userData.location}</span>}
-                    </div>
-                  )}
-                  <p className="text-gray-300 text-left">{userData.bio}</p>
                 </>
               ) : (
                 <div className="space-y-4">
-                  <input
-                    type="text"
-                    value={userData.name}
-                    onChange={(e) => setUserData({...userData, name: e.target.value})}
-                    className="w-full px-4 py-3 bg-slate-900 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-emerald-500"
-                    placeholder="Full Name"
-                  />
-                  <input
-                    type="email"
-                    value={userData.email}
-                    onChange={(e) => setUserData({...userData, email: e.target.value})}
-                    className="w-full px-4 py-3 bg-slate-900 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-emerald-500"
-                    placeholder="Email"
-                  />
-                  <input
-                    type="tel"
-                    value={userData.phone}
-                    onChange={(e) => setUserData({...userData, phone: e.target.value})}
-                    className="w-full px-4 py-3 bg-slate-900 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-emerald-500"
-                    placeholder="Phone"
-                  />
-                  <input
-                    type="text"
-                    value={userData.location}
-                    onChange={(e) => setUserData({...userData, location: e.target.value})}
-                    className="w-full px-4 py-3 bg-slate-900 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-emerald-500"
-                    placeholder="Location"
-                  />
-                  <textarea
-                    value={userData.bio}
-                    onChange={(e) => setUserData({...userData, bio: e.target.value})}
-                    rows="3"
-                    className="w-full px-4 py-3 bg-slate-900 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-emerald-500"
-                    placeholder="Bio"
-                  />
+                  <div>
+                    <label className="block text-gray-300 mb-2 font-medium">Full Name</label>
+                    <input
+                      type="text"
+                      value={userData.name}
+                      onChange={(e) => {
+                        setUserData({ ...userData, name: e.target.value });
+                        if (errors.name) setErrors((prev) => ({ ...prev, name: '' }));
+                      }}
+                      className={`w-full px-4 py-3 bg-slate-900 border rounded-lg text-white focus:outline-none transition ${
+                        errors.name ? 'border-red-500 focus:border-red-500' : 'border-slate-700 focus:border-emerald-500'
+                      }`}
+                      placeholder="Enter your full name"
+                      aria-invalid={!!errors.name}
+                    />
+                    {errors.name && <p className="mt-1 text-sm text-red-400">{errors.name}</p>}
+                  </div>
+
+                  <div>
+                    <label className="block text-gray-300 mb-2 font-medium">Profile Image URL</label>
+                    <input
+                      type="url"
+                      value={userData.photoURL}
+                      onChange={(e) => {
+                        setUserData({ ...userData, photoURL: e.target.value });
+                        if (errors.photoURL) setErrors((prev) => ({ ...prev, photoURL: '' }));
+                      }}
+                      className={`w-full px-4 py-3 bg-slate-900 border rounded-lg text-white focus:outline-none transition ${
+                        errors.photoURL ? 'border-red-500 focus:border-red-500' : 'border-slate-700 focus:border-emerald-500'
+                      }`}
+                      placeholder="https://example.com/your-photo.jpg"
+                      aria-invalid={!!errors.photoURL}
+                    />
+                    {errors.photoURL && <p className="mt-1 text-sm text-red-400">{errors.photoURL}</p>}
+                  </div>
                 </div>
               )}
             </div>
 
             <button
               onClick={handleUpdate}
-              className={`${isEditing ? 'bg-emerald-500 hover:bg-emerald-600' : 'bg-slate-700 hover:bg-slate-600'} text-white px-8 py-2.5 rounded-lg font-semibold transition whitespace-nowrap self-start md:self-start`}
+              disabled={saving}
+              className={`${isEditing ? 'bg-emerald-500 hover:bg-emerald-600' : 'bg-slate-700 hover:bg-slate-600'} disabled:opacity-70 disabled:cursor-not-allowed text-white px-8 py-2.5 rounded-lg font-semibold transition whitespace-nowrap self-start md:self-start`}
             >
-              {isEditing ? 'Save Changes' : 'Update Profile'}
+              {isEditing ? (saving ? 'Saving...' : 'Save Changes') : 'Update Profile'}
             </button>
           </div>
         </div>
