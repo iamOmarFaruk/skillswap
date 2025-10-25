@@ -13,11 +13,13 @@ const PopularSkills = ({ skills }) => {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {skills.map((skill, index) => (
-            <div 
+            <Link
               key={skill.id}
-              className="bg-slate-800 rounded-xl overflow-hidden border border-slate-700 hover:border-emerald-500 hover:shadow-lg hover:shadow-emerald-500/20 cursor-pointer group hover:scale-105"
+              to={`/skill/${skill.id}`}
+              className="block bg-slate-800 rounded-xl overflow-hidden border border-slate-700 hover:border-emerald-500 hover:shadow-lg hover:shadow-emerald-500/20 cursor-pointer group hover:scale-105"
               data-aos="fade-up"
-              data-aos-delay={index * 100}
+              data-aos-delay={index * 150}
+              data-aos-duration={700}
             >
               <div className="relative h-48">
                 <img 
@@ -52,14 +54,14 @@ const PopularSkills = ({ skills }) => {
                   {skill.description}
                 </p>
                 
-                <Link 
-                  to={`/skill/${skill.id}`}
+                <div 
                   className="block w-full bg-emerald-500 hover:bg-emerald-600 text-white text-center py-2.5 rounded-lg font-semibold transition-colors duration-300"
+                  aria-hidden="true"
                 >
                   View Details
-                </Link>
+                </div>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
       </div>
