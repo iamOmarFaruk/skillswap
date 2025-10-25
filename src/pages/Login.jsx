@@ -220,7 +220,7 @@ const Login = () => {
 
             <div className="flex items-center justify-between">
               <label className="flex items-center">
-                <input type="checkbox" className="w-4 h-4 rounded" />
+                <input type="checkbox" className="w-4 h-4 rounded accent-emerald-500" />
                 <span className="ml-2 text-gray-400 text-sm">Remember me</span>
               </label>
               <button

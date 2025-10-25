@@ -334,7 +334,7 @@ const Register = () => {
             </div>
 
             <div className="flex items-start">
-              <input type="checkbox" className="w-4 h-4 mt-1 rounded" required />
+              <input type="checkbox" className="w-4 h-4 mt-1 rounded accent-emerald-500" required />
               <label className="ml-2 text-gray-400 text-sm">
                 I agree to the{' '}
                 <a href="#" className="text-emerald-500 hover:text-emerald-400 transition">
