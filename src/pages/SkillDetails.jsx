@@ -167,7 +167,7 @@ const SkillDetails = () => {
                 <div className="text-5xl font-bold text-emerald-500 mb-2">
                   ${skill.price}
                 </div>
-                <p className="text-gray-400">per {skill.duration}</p>
+                <p className="text-gray-400">for the full course</p>
               </div>
 
               <form onSubmit={handleSubmit} className="space-y-4">
