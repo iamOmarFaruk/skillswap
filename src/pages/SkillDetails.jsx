@@ -125,6 +125,11 @@ const SkillDetails = () => {
                   <p className="text-gray-400">{skill.location}</p>
                 </div>
 
+                <div className="bg-slate-900 p-6 rounded-lg border border-slate-700">
+                  <h3 className="text-white font-semibold mb-2">Slots Available</h3>
+                  <p className="text-gray-400">{skill.slotsAvailable ?? 0}</p>
+                </div>
+
                 <div className="bg-slate-900 p-6 rounded-lg border border-slate-700 md:col-span-2">
                   <h3 className="text-white font-semibold mb-2">Availability</h3>
                   <p className="text-gray-400">{skill.availability}</p>

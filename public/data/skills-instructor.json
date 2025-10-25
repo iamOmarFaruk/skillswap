@@ -1,0 +1,99 @@
+[
+  {
+    "skillId": 1,
+    "skillName": "Beginner Guitar Lessons",
+    "providerName": "Michael Johnson",
+    "providerEmail": "michael@skillswap.com",
+    "price": 35,
+    "rating": 4.9,
+    "slotsAvailable": 3,
+    "description": "Acoustic and electric guitar classes for beginners.",
+    "image": "https://images.unsplash.com/photo-1510915361894-db8b60106cb1?w=800&h=600&fit=crop",
+    "category": "Music"
+  },
+  {
+    "skillId": 2,
+    "skillName": "Spoken Spanish Practice",
+    "providerName": "Maria Garcia",
+    "providerEmail": "maria@skillswap.com",
+    "price": 25,
+    "rating": 4.8,
+    "slotsAvailable": 5,
+    "description": "Conversational Spanish sessions for non-native speakers.",
+    "image": "https://images.unsplash.com/photo-1543109740-4bdb38fda756?w=800&h=600&fit=crop",
+    "category": "Language"
+  },
+  {
+    "skillId": 3,
+    "skillName": "Web Development Bootcamp",
+    "providerName": "David Chen",
+    "providerEmail": "david@skillswap.com",
+    "price": 50,
+    "rating": 5.0,
+    "slotsAvailable": 4,
+    "description": "Learn HTML, CSS, JavaScript and React, build projects.",
+    "image": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&h=600&fit=crop",
+    "category": "Technology"
+  },
+  {
+    "skillId": 4,
+    "skillName": "Yoga & Meditation",
+    "providerName": "Sarah Williams",
+    "providerEmail": "sarah@skillswap.com",
+    "price": 30,
+    "rating": 4.7,
+    "slotsAvailable": 2,
+    "description": "Hatha and Vinyasa yoga with breathing and meditation.",
+    "image": "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=800&h=600&fit=crop",
+    "category": "Wellness"
+  },
+  {
+    "skillId": 5,
+    "skillName": "Digital Photography",
+    "providerName": "James Anderson",
+    "providerEmail": "james@skillswap.com",
+    "price": 40,
+    "rating": 4.9,
+    "slotsAvailable": 6,
+    "description": "DSLR/mirrorless basics, composition, lighting, and editing.",
+    "image": "https://images.unsplash.com/photo-1452587925148-ce544e77e70d?w=800&h=600&fit=crop",
+    "category": "Creative"
+  },
+  {
+    "skillId": 6,
+    "skillName": "Italian Cooking Class",
+    "providerName": "Isabella Romano",
+    "providerEmail": "isabella@skillswap.com",
+    "price": 45,
+    "rating": 4.8,
+    "slotsAvailable": 3,
+    "description": "Hands-on Italian recipes from pasta to tiramisu.",
+    "image": "https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=800&h=600&fit=crop",
+    "category": "Culinary"
+  },
+  {
+    "skillId": 7,
+    "skillName": "Personal Fitness Training",
+    "providerName": "Alex Thompson",
+    "providerEmail": "alex@skillswap.com",
+    "price": 55,
+    "rating": 4.9,
+    "slotsAvailable": 5,
+    "description": "Workout plans with coaching and nutrition guidance.",
+    "image": "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=800&h=600&fit=crop",
+    "category": "Fitness"
+  },
+  {
+    "skillId": 8,
+    "skillName": "Graphic Design Basics",
+    "providerName": "Emily Davis",
+    "providerEmail": "emily@skillswap.com",
+    "price": 38,
+    "rating": 4.7,
+    "slotsAvailable": 4,
+    "description": "Photoshop, Illustrator and design principles for beginners.",
+    "image": "https://images.unsplash.com/photo-1626785774573-4b799315345d?w=800&h=600&fit=crop",
+    "category": "Creative"
+  }
+]
+

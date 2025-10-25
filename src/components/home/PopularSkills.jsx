@@ -27,8 +27,8 @@ const PopularSkills = ({ skills }) => {
                   alt={skill.name}
                   className="w-full h-full object-cover"
                 />
-                <div className="absolute top-3 right-3 bg-emerald-500 text-white px-3 py-1 rounded-full font-semibold text-sm">
-                  ${skill.price}/hr
+                <div className="absolute top-3 right-3 bg-emerald-500 text-white px-3 py-1 rounded-full font-semibold text-base md:text-lg">
+                  ${skill.price}
                 </div>
               </div>
               
@@ -41,6 +41,15 @@ const PopularSkills = ({ skills }) => {
                   {skill.name}
                 </h3>
                 
+                <div className="flex items-center justify-between text-sm text-gray-300 mb-3">
+                  <span>By {skill.instructor}</span>
+                  <span>Available: {skill.slotsAvailable ? skill.slotsAvailable : 0}</span>
+                </div>
+
+                {skill.providerEmail ? (
+                  <p className="text-gray-400 text-xs mb-4 break-all">{skill.providerEmail}</p>
+                ) : null}
+
                 <div className="flex items-center mb-3">
                   <div className="flex text-yellow-400 text-sm">
                     {'★'.repeat(Math.floor(skill.rating))}
