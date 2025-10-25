@@ -7,6 +7,7 @@ import {
   signInWithPopup,
   signOut,
   updateProfile,
+  deleteUser,
 } from 'firebase/auth';
 
 const AuthContext = createContext(null);
@@ -72,8 +73,14 @@ export function AuthProvider({ children }) {
     return auth.currentUser;
   };
 
+  const deleteAccount = async () => {
+    if (!auth.currentUser) throw new Error('No authenticated user');
+    await deleteUser(auth.currentUser);
+    setUser(null);
+  };
+
   const value = useMemo(
-    () => ({ user, loading, login, loginWithGoogle, register, logout, updateUserProfile }),
+    () => ({ user, loading, login, loginWithGoogle, register, logout, updateUserProfile, deleteAccount }),
     [user, loading]
   );
 

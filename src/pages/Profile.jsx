@@ -2,12 +2,16 @@ import { useEffect, useState } from 'react';
 import PageTitle from '../components/PageTitle';
 import toast from 'react-hot-toast';
 import { useAuth } from '../context/AuthContext';
+import { useNavigate } from 'react-router-dom';
 
 const Profile = () => {
   const [isEditing, setIsEditing] = useState(false);
   const [saving, setSaving] = useState(false);
   const [errors, setErrors] = useState({});
-  const { user, updateUserProfile } = useAuth();
+  const { user, updateUserProfile, deleteAccount } = useAuth();
+  const navigate = useNavigate();
+  const [confirmOpen, setConfirmOpen] = useState(false);
+  const [deleting, setDeleting] = useState(false);
   const [userData, setUserData] = useState({
     name: '',
     email: '',
@@ -238,6 +242,79 @@ const Profile = () => {
             ))}
           </div>
         </div>
+
+        {/* Danger Zone - Delete Account */}
+        <div className="mt-8 bg-slate-800 rounded-2xl p-8 border border-red-800" data-aos="fade-up">
+          <h2 className="text-2xl font-bold text-white mb-3">Danger zone</h2>
+          <p className="text-gray-400 mb-6">Delete your account and all associated data. This action cannot be undone.</p>
+          <button
+            onClick={() => setConfirmOpen(true)}
+            className="bg-red-600 hover:bg-red-700 text-white px-6 py-2.5 rounded-lg font-semibold transition cursor-pointer"
+          >
+            Delete account
+          </button>
+        </div>
+
+        {confirmOpen && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center">
+            <div className="absolute inset-0 bg-slate-900/80 backdrop-blur-sm" onClick={() => !deleting && setConfirmOpen(false)} />
+            <div className="relative bg-slate-800 border border-slate-700 rounded-2xl p-6 sm:p-8 w-[92%] max-w-lg mx-auto shadow-xl">
+              <button
+                onClick={() => !deleting && setConfirmOpen(false)}
+                className="absolute top-3 right-3 text-gray-400 hover:text-white"
+                aria-label="Close"
+                disabled={deleting}
+              >
+                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+
+              <div className="flex items-center gap-3 mb-4">
+                <div className="w-10 h-10 bg-red-600 rounded-lg flex items-center justify-center">
+                  <span className="text-white font-bold text-xl">!</span>
+                </div>
+                <h3 className="text-2xl font-bold text-white">Delete account?</h3>
+              </div>
+
+              <p className="text-gray-300 leading-relaxed mb-6">
+                This will permanently delete your SkillSwap account. You will be signed out immediately. This action cannot be undone.
+              </p>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button
+                  onClick={() => setConfirmOpen(false)}
+                  disabled={deleting}
+                  className="text-center bg-slate-700 hover:bg-slate-600 text-white py-3 rounded-lg font-semibold transition border border-slate-600 disabled:opacity-70 disabled:cursor-not-allowed"
+                >
+                  Cancel
+                </button>
+                <button
+                  onClick={async () => {
+                    try {
+                      setDeleting(true);
+                      await deleteAccount();
+                      toast.success('Account deleted');
+                      navigate('/', { replace: true });
+                    } catch (err) {
+                      const msg = err?.code === 'auth/requires-recent-login'
+                        ? 'Please reauthenticate and try again.'
+                        : (err?.message || 'Failed to delete account');
+                      toast.error(msg);
+                    } finally {
+                      setDeleting(false);
+                      setConfirmOpen(false);
+                    }
+                  }}
+                  disabled={deleting}
+                  className="text-center bg-red-600 hover:bg-red-700 text-white py-3 rounded-lg font-semibold transition cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed"
+                >
+                  {deleting ? 'Deleting...' : 'Delete account'}
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

@@ -20,7 +20,10 @@ const Register = () => {
   const { register, loginWithGoogle } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
-  const redirectTo = location.state?.from?.pathname || '/';
+  const from = location.state?.from;
+  const redirectTo = from
+    ? `${from.pathname}${from.search || ''}${from.hash || ''}`
+    : '/';
 
   const formAnimation = useSpring({
     from: { opacity: 0, transform: 'translateY(50px)' },
