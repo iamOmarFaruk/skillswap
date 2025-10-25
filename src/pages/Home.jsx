@@ -101,30 +101,18 @@ const Home = () => {
                 <div className="absolute inset-0 bg-black/60 flex items-center justify-center">
                   <div className="text-center px-4 max-w-4xl">
                     <h1
-                      className="text-3xl sm:text-4xl md:text-6xl font-bold text-white mb-4 hero-anim"
-                      style={{
-                        animationName: activeIndex === index ? 'slideUp' : 'none',
-                        animationDelay: '100ms',
-                      }}
+                      className="text-3xl sm:text-4xl md:text-6xl font-bold text-white mb-4"
                     >
                       {renderTitleWithUnderline(slide.title, slide.focus)}
                     </h1>
                     <p
-                      className="text-lg sm:text-xl md:text-2xl text-gray-300 mb-8 hero-anim"
-                      style={{
-                        animationName: activeIndex === index ? 'slideUp' : 'none',
-                        animationDelay: '450ms',
-                      }}
+                      className="text-lg sm:text-xl md:text-2xl text-gray-300 mb-8"
                     >
                       {slide.subtitle}
                     </p>
                     <Link
                       to="/register"
-                      className="bg-emerald-500 hover:bg-emerald-600 text-white px-8 py-3.5 rounded-lg font-semibold text-lg transition hero-anim inline-flex items-center justify-center cursor-pointer"
-                      style={{
-                        animationName: activeIndex === index ? 'slideUp' : 'none',
-                        animationDelay: '800ms',
-                      }}
+                      className="bg-emerald-500 hover:bg-emerald-600 text-white px-8 py-3.5 rounded-lg font-semibold text-lg transition-colors duration-300 inline-flex items-center justify-center cursor-pointer"
                     >
                       Get Started
                     </Link>
@@ -150,7 +138,7 @@ const Home = () => {
             {skillsData.map((skill, index) => (
               <div 
                 key={skill.id}
-                className="bg-slate-800 rounded-xl overflow-hidden hover:scale-105 transition-transform duration-300 border border-slate-700 hover:border-emerald-500"
+                className="bg-slate-800 rounded-xl overflow-hidden border border-slate-700 hover:border-emerald-500 hover:shadow-lg hover:shadow-emerald-500/20 cursor-pointer group hover:scale-105"
                 data-aos="fade-up"
                 data-aos-delay={index * 100}
               >
@@ -189,7 +177,7 @@ const Home = () => {
                   
                   <Link 
                     to={`/skill/${skill.id}`}
-                    className="block w-full bg-emerald-500 hover:bg-emerald-600 text-white text-center py-2.5 rounded-lg font-semibold transition-colors"
+                    className="block w-full bg-emerald-500 hover:bg-emerald-600 text-white text-center py-2.5 rounded-lg font-semibold transition-colors duration-300"
                   >
                     View Details
                   </Link>
@@ -214,7 +202,7 @@ const Home = () => {
             {topProviders.map((provider, index) => (
               <div 
                 key={provider.id}
-                className="bg-slate-900 rounded-xl p-6 text-center hover:scale-105 transition-transform duration-300 border border-slate-700 hover:border-emerald-500"
+                className="bg-slate-900 rounded-xl p-6 text-center cursor-pointer group border border-slate-700 hover:border-emerald-500 hover:shadow-lg hover:shadow-emerald-500/20 hover:scale-105"
                 data-aos="fade-up"
                 data-aos-delay={index * 100}
               >
@@ -322,7 +310,7 @@ const Home = () => {
             </p>
             <Link 
               to="/register"
-              className="inline-block bg-white hover:bg-gray-100 text-emerald-600 px-8 py-3.5 rounded-lg font-bold text-lg transition-colors shadow-lg"
+              className="inline-block bg-white hover:bg-gray-100 text-emerald-600 px-8 py-3.5 rounded-lg font-bold text-lg transition-colors duration-300 shadow-lg"
             >
               Join SkillSwap Today
             </Link>
