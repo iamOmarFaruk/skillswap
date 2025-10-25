@@ -14,10 +14,13 @@ import Register from './pages/Register';
 import Profile from './pages/Profile';
 import NotFound from './pages/NotFound';
 import { DataProvider } from './context/DataContext';
+import { useAuth } from './context/AuthContext';
 import Loader from './components/Loader';
 import ScrollToTop from './components/ScrollToTop';
 
 function App() {
+  const { loading } = useAuth();
+
   useEffect(() => {
     AOS.init({
       duration: 1000,
@@ -25,6 +28,18 @@ function App() {
       easing: 'ease-in-out',
     });
   }, []);
+
+  // Show global loader while checking authentication status
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-slate-900 flex items-center justify-center">
+        <div className="text-center">
+          <Loader size={88} />
+          <p className="text-gray-400 mt-6 text-lg">Loading SkillSwap...</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <Router>
