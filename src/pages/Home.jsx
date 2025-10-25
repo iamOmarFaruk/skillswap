@@ -336,7 +336,7 @@ const Home = () => {
             </p>
             <Link 
               to="/register"
-              className="inline-block bg-white hover:bg-gray-100 text-emerald-600 px-8 py-3.5 rounded-lg font-bold text-lg transition-colors duration-300 shadow-lg"
+              className="inline-block bg-white hover:bg-gray-100 text-emerald-600 px-6 py-3 rounded-lg font-bold text-base sm:text-lg sm:px-8 sm:py-3.5 transition-colors duration-300 shadow-lg whitespace-nowrap"
             >
               Join SkillSwap Today
             </Link>
