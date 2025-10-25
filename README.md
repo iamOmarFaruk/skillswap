@@ -1,71 +1,69 @@
-# SkillSwap - Local Skill Exchange Platform
+# SkillSwap
 
-A modern, responsive web application that connects people who want to learn new skills with local experts who can teach them. Built with React, Tailwind CSS, and various animation libraries.
+A simple, modern web app that connects people who want to learn new skills with local experts who can teach them.
 
-## Features
+Live site: https://skillswap-azure.vercel.app/
 
-### Pages
-- **Home Page** - Hero slider, popular skills, top providers, testimonials
-- **Skill Details** - Detailed skill information with booking form
-- **Login & Register** - Clean authentication UI (Firebase integration ready)
-- **Profile** - User dashboard with editable profile and activity tracking
+## What this project does
 
-### Key Functionality
-- Browse skills by category with ratings and reviews
-- View detailed skill information and instructor profiles
-- Book sessions with instructors
-- User profile management
-- Responsive design for mobile, tablet, and desktop
+SkillSwap helps learners discover skills, explore instructor profiles, and book sessions. It’s fast, responsive, and easy to use on any device.
 
-## Technologies Used
+## Key features
 
-- **React** - UI library
-- **React Router** - Navigation and routing
-- **Tailwind CSS** - Styling
-- **Swiper** - Hero carousel
-- **AOS** - Scroll animations
-- **Animate.css** - CSS animations
-- **React Spring** - Spring animations
-- **React Hot Toast** - Toast notifications
+- Beautiful, responsive UI built with Tailwind and DaisyUI
+- Browse popular skills with ratings and categories
+- Detailed skill pages with instructor info
+- Authentication-ready (Firebase configured)
+- User profile page for basic account management
+- Smooth animations and toasts for a friendly UX
 
+## Tech stack and npm packages
 
-## Getting Started
+Runtime packages:
+- react, react-dom, react-router-dom
+- firebase
+- swiper (carousel), aos (scroll animations), animate.css
+- @react-spring/web (spring-based animations)
+- react-hot-toast (notifications)
+- react-icons (icons)
+- daisyui (Tailwind component library)
 
-### Installation
+Build and tooling:
+- vite (bundler/dev server)
+- tailwindcss, @tailwindcss/vite, @tailwindcss/postcss, postcss, autoprefixer
+- eslint, @eslint/js, eslint-plugin-react-hooks, eslint-plugin-react-refresh, globals
+- TypeScript types for React DOM usage: @types/react, @types/react-dom
+
+## Getting started
+
+Install dependencies:
 
 ```bash
 npm install
 ```
 
-### Development
+Run locally:
 
 ```bash
 npm run dev
 ```
 
-### Build
+Build for production:
 
 ```bash
-npm build
+npm run build
 ```
 
-## Project Structure
+Optional: Preview the production build locally
 
+```bash
+npm run preview
 ```
-src/
-├── components/
-│   ├── Navbar.jsx
-│   └── Footer.jsx
-├── pages/
-│   ├── Home.jsx
-│   ├── SkillDetails.jsx
-│   ├── Login.jsx
-│   ├── Register.jsx
-│   └── Profile.jsx
-├── data/
-│   └── skillsData.js
+
+---
+
+If you’re exploring the codebase, the main app lives in `src/` with routes under `src/pages`, UI components in `src/components`, and shared context in `src/context`.
 ├── App.jsx
-└── index.css
-```
 
+└── index.css
 
