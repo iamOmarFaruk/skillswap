@@ -18,6 +18,7 @@ import { useAuth } from './context/AuthContext';
 import Loader from './components/Loader';
 import ScrollToTop from './components/ScrollToTop';
 import ProtectedRoute from './routes/ProtectedRoute';
+import RequireAuth from './routes/RequireAuth';
 
 function App() {
   const { loading } = useAuth();
@@ -63,7 +64,14 @@ function App() {
                 />
                 <Route path="/login" element={<Login />} />
                 <Route path="/register" element={<Register />} />
-                <Route path="/profile" element={<Profile />} />
+                <Route
+                  path="/profile"
+                  element={
+                    <RequireAuth>
+                      <Profile />
+                    </RequireAuth>
+                  }
+                />
                 <Route path="*" element={<NotFound />} />
               </Routes>
             </Suspense>
