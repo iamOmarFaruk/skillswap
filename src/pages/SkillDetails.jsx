@@ -3,11 +3,13 @@ import { useParams, useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import PageTitle from '../components/PageTitle';
 import { useData } from '../context/DataContext';
+import { useAuth } from '../context/AuthContext';
 
 const SkillDetails = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   const data = useData();
+  const { user } = useAuth();
   const skills = data.skills.read();
   const skill = skills.find(s => s.id === parseInt(id));
 

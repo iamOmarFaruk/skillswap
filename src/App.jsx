@@ -17,6 +17,7 @@ import { DataProvider } from './context/DataContext';
 import { useAuth } from './context/AuthContext';
 import Loader from './components/Loader';
 import ScrollToTop from './components/ScrollToTop';
+import ProtectedRoute from './routes/ProtectedRoute';
 
 function App() {
   const { loading } = useAuth();
@@ -52,7 +53,14 @@ function App() {
             <Suspense fallback={<div className="py-24"><Loader size={88} /></div>}>
               <Routes>
                 <Route path="/" element={<Home />} />
-                <Route path="/skill/:id" element={<SkillDetails />} />
+                <Route
+                  path="/skill/:id"
+                  element={
+                    <ProtectedRoute>
+                      <SkillDetails />
+                    </ProtectedRoute>
+                  }
+                />
                 <Route path="/login" element={<Login />} />
                 <Route path="/register" element={<Register />} />
                 <Route path="/profile" element={<Profile />} />

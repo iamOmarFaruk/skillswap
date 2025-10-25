@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import PageTitle from '../components/PageTitle';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useSpring, animated } from '@react-spring/web';
 import { FaGoogle } from 'react-icons/fa';
 import { FiEye, FiEyeOff } from 'react-icons/fi';
@@ -19,6 +19,8 @@ const Register = () => {
   const [errors, setErrors] = useState({});
   const { register, loginWithGoogle } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+  const redirectTo = location.state?.from?.pathname || '/';
 
   const formAnimation = useSpring({
     from: { opacity: 0, transform: 'translateY(50px)' },
@@ -78,7 +80,7 @@ const Register = () => {
       setSubmitting(true);
       await register({ fullName, email, password, photoURL: photoURL.trim() });
       toast.success('Account created');
-      navigate('/');
+      navigate(redirectTo, { replace: true });
     } catch (err) {
       toast.error(err?.message || 'Registration failed');
     } finally {
@@ -91,7 +93,7 @@ const Register = () => {
       setSubmitting(true);
       await loginWithGoogle();
       toast.success('Signed up with Google');
-      navigate('/');
+      navigate(redirectTo, { replace: true });
     } catch (err) {
       toast.error(err?.message || 'Google sign-in failed');
     } finally {
