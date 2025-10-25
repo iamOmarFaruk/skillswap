@@ -74,6 +74,7 @@ const ScrollToTop = () => {
         'transition-all duration-300',
         isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3 pointer-events-none',
         'hover:bg-slate-800',
+        'cursor-pointer',
         'focus:outline-none focus:ring-2 focus:ring-emerald-500/60 focus:ring-offset-2 focus:ring-offset-slate-900',
       ].join(' ')}
     >
