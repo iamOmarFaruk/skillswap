@@ -13,6 +13,7 @@ const Register = () => {
   const [confirmPassword, setConfirmPassword] = useState('');
   const [photoURL, setPhotoURL] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const [errors, setErrors] = useState({});
   const { register, loginWithGoogle } = useAuth();
   const navigate = useNavigate();
 
@@ -21,15 +22,58 @@ const Register = () => {
     to: { opacity: 1, transform: 'translateY(0px)' }
   });
 
+  const validateForm = () => {
+    const newErrors = {};
+
+    // Full Name validation
+    if (!fullName.trim()) {
+      newErrors.fullName = 'Full name is required';
+    } else if (fullName.trim().length < 2) {
+      newErrors.fullName = 'Full name must be at least 2 characters';
+    }
+
+    // Email validation
+    if (!email.trim()) {
+      newErrors.email = 'Email is required';
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      newErrors.email = 'Please enter a valid email address';
+    }
+
+    // Password validation
+    if (!password) {
+      newErrors.password = 'Password is required';
+    } else if (password.length < 6) {
+      newErrors.password = 'Password must be at least 6 characters';
+    }
+
+    // Confirm Password validation
+    if (!confirmPassword) {
+      newErrors.confirmPassword = 'Please confirm your password';
+    } else if (password !== confirmPassword) {
+      newErrors.confirmPassword = 'Passwords do not match';
+    }
+
+    // Photo URL validation
+    if (!photoURL.trim()) {
+      newErrors.photoURL = 'Profile image URL is required';
+    } else if (!/^https?:\/\/.+\.(jpg|jpeg|png|gif|webp)(\?.*)?$/i.test(photoURL.trim())) {
+      newErrors.photoURL = 'Please enter a valid image URL (jpg, jpeg, png, gif, webp)';
+    }
+
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (password !== confirmPassword) {
-      toast.error("Passwords don't match");
+    
+    if (!validateForm()) {
       return;
     }
+
     try {
       setSubmitting(true);
-      await register({ fullName, email, password, photoURL: photoURL?.trim() || undefined });
+      await register({ fullName, email, password, photoURL: photoURL.trim() });
       toast.success('Account created');
       navigate('/');
     } catch (err) {
@@ -101,24 +145,49 @@ const Register = () => {
               <input
                 type="text"
                 value={fullName}
-                onChange={(e) => setFullName(e.target.value)}
-                className="w-full px-4 py-3 bg-slate-900 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-emerald-500 transition"
+                onChange={(e) => {
+                  setFullName(e.target.value);
+                  if (errors.fullName) {
+                    setErrors(prev => ({ ...prev, fullName: '' }));
+                  }
+                }}
+                className={`w-full px-4 py-3 bg-slate-900 border rounded-lg text-white focus:outline-none transition ${
+                  errors.fullName 
+                    ? 'border-red-500 focus:border-red-500' 
+                    : 'border-slate-700 focus:border-emerald-500'
+                }`}
                 placeholder="John Doe"
                 required
               />
+              {errors.fullName && (
+                <p className="mt-1 text-sm text-red-400">{errors.fullName}</p>
+              )}
             </div>
 
             <div>
               <label className="block text-gray-300 mb-2 font-medium">
-                Profile Image URL (optional)
+                Profile Image URL
               </label>
               <input
                 type="url"
                 value={photoURL}
-                onChange={(e) => setPhotoURL(e.target.value)}
-                className="w-full px-4 py-3 bg-slate-900 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-emerald-500 transition"
+                onChange={(e) => {
+                  setPhotoURL(e.target.value);
+                  if (errors.photoURL) {
+                    setErrors(prev => ({ ...prev, photoURL: '' }));
+                  }
+                }}
+                className={`w-full px-4 py-3 bg-slate-900 border rounded-lg text-white focus:outline-none transition ${
+                  errors.photoURL 
+                    ? 'border-red-500 focus:border-red-500' 
+                    : 'border-slate-700 focus:border-emerald-500'
+                }`}
                 placeholder="https://example.com/your-photo.jpg"
+                required
               />
+              {errors.photoURL && (
+                <p className="mt-1 text-sm text-red-400">{errors.photoURL}</p>
+              )}
             </div>
 
             <div>
@@ -128,11 +197,23 @@ const Register = () => {
               <input
                 type="email"
                 value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="w-full px-4 py-3 bg-slate-900 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-emerald-500 transition"
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  if (errors.email) {
+                    setErrors(prev => ({ ...prev, email: '' }));
+                  }
+                }}
+                className={`w-full px-4 py-3 bg-slate-900 border rounded-lg text-white focus:outline-none transition ${
+                  errors.email 
+                    ? 'border-red-500 focus:border-red-500' 
+                    : 'border-slate-700 focus:border-emerald-500'
+                }`}
                 placeholder="your.email@example.com"
                 required
               />
+              {errors.email && (
+                <p className="mt-1 text-sm text-red-400">{errors.email}</p>
+              )}
             </div>
 
             <div>
@@ -142,11 +223,23 @@ const Register = () => {
               <input
                 type="password"
                 value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                className="w-full px-4 py-3 bg-slate-900 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-emerald-500 transition"
+                onChange={(e) => {
+                  setPassword(e.target.value);
+                  if (errors.password) {
+                    setErrors(prev => ({ ...prev, password: '' }));
+                  }
+                }}
+                className={`w-full px-4 py-3 bg-slate-900 border rounded-lg text-white focus:outline-none transition ${
+                  errors.password 
+                    ? 'border-red-500 focus:border-red-500' 
+                    : 'border-slate-700 focus:border-emerald-500'
+                }`}
                 placeholder="••••••••"
                 required
               />
+              {errors.password && (
+                <p className="mt-1 text-sm text-red-400">{errors.password}</p>
+              )}
             </div>
 
             <div>
@@ -156,11 +249,23 @@ const Register = () => {
               <input
                 type="password"
                 value={confirmPassword}
-                onChange={(e) => setConfirmPassword(e.target.value)}
-                className="w-full px-4 py-3 bg-slate-900 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-emerald-500 transition"
+                onChange={(e) => {
+                  setConfirmPassword(e.target.value);
+                  if (errors.confirmPassword) {
+                    setErrors(prev => ({ ...prev, confirmPassword: '' }));
+                  }
+                }}
+                className={`w-full px-4 py-3 bg-slate-900 border rounded-lg text-white focus:outline-none transition ${
+                  errors.confirmPassword 
+                    ? 'border-red-500 focus:border-red-500' 
+                    : 'border-slate-700 focus:border-emerald-500'
+                }`}
                 placeholder="••••••••"
                 required
               />
+              {errors.confirmPassword && (
+                <p className="mt-1 text-sm text-red-400">{errors.confirmPassword}</p>
+              )}
             </div>
 
             <div className="flex items-start">

@@ -1,6 +1,29 @@
 @import "tailwindcss";
 @plugin "daisyui";
 
+/* Global font family */
+:root {
+  --font-sans: "Poppins", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+}
+
+html, body, #root {
+  font-family: var(--font-sans);
+}
+
+/* Tailwind v4 removed .container utility by default; provide a minimal polyfill
+   to keep existing layout expectations in components like Navbar. */
+.container {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@media (min-width: 640px) { .container { max-width: 640px; } }
+@media (min-width: 768px) { .container { max-width: 768px; } }
+@media (min-width: 1024px) { .container { max-width: 1024px; } }
+@media (min-width: 1280px) { .container { max-width: 1280px; } }
+@media (min-width: 1536px) { .container { max-width: 1536px; } }
+
 /* Hero Swiper custom pagination bullets */
 .hero-swiper .swiper-pagination-bullet {
   width: 10px;

@@ -5,7 +5,6 @@ import { useAuth } from '../context/AuthContext';
 const Navbar = () => {
   const { user, logout } = useAuth();
   const isLoggedIn = !!user;
-  const [showDropdown, setShowDropdown] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
   const [lastScrollY, setLastScrollY] = useState(0);
@@ -13,7 +12,6 @@ const Navbar = () => {
   
   const handleLogout = () => {
     logout();
-    setShowDropdown(false);
     setMobileOpen(false);
   };
 
@@ -135,36 +133,6 @@ const Navbar = () => {
               </svg>
             )}
           </button>
-
-          {/* Auth Avatar (desktop) */}
-          {isLoggedIn && (
-            <div
-              className="hidden md:block relative"
-              onMouseEnter={() => setShowDropdown(true)}
-              onMouseLeave={() => setShowDropdown(false)}
-            >
-              <img
-                src={user?.photoURL || 'https://i.pravatar.cc/150?img=68'}
-                alt={user?.displayName || user?.email || 'User'}
-                className="w-10 h-10 rounded-full border-2 border-emerald-500 cursor-pointer hover:border-emerald-400 transition-all duration-300 hover:scale-110"
-              />
-
-              {showDropdown && (
-                <div className="absolute right-0 mt-2 w-48 bg-slate-800 rounded-lg shadow-xl border border-slate-700 animate__animated animate__fadeIn animate__faster">
-                  <div className="p-3 border-b border-slate-700">
-                    <p className="text-white font-semibold text-sm">{user?.displayName || 'User'}</p>
-                    <p className="text-gray-400 text-xs">{user?.email}</p>
-                  </div>
-                  <Link
-                    to="/profile"
-                    className="block px-4 py-2 text-gray-300 hover:bg-slate-700 hover:text-white transition-all duration-300"
-                  >
-                    My Profile
-                  </Link>
-                </div>
-              )}
-            </div>
-          )}
         </div>
       </div>
       {/* Mobile Menu Dropdown */}

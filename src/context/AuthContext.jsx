@@ -30,16 +30,25 @@ export function AuthProvider({ children }) {
 
   const loginWithGoogle = async () => {
     const cred = await signInWithPopup(auth, googleProvider);
+    // Google already provides photoURL, but ensure it's set
+    if (cred.user.photoURL) {
+      await updateProfile(cred.user, {
+        displayName: cred.user.displayName,
+        photoURL: cred.user.photoURL,
+      });
+    }
     return cred.user;
   };
 
   const register = async ({ fullName, email, password, photoURL }) => {
     const cred = await createUserWithEmailAndPassword(auth, email, password);
-    // If no photoURL provided, keep null; otherwise set
+    // Set displayName and photoURL
     await updateProfile(cred.user, {
       displayName: fullName,
-      photoURL: photoURL || cred.user.photoURL || null,
+      photoURL: photoURL || null,
     });
+    // Reload user to get updated profile
+    await cred.user.reload();
     return cred.user;
   };
 

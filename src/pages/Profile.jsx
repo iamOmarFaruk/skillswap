@@ -63,8 +63,14 @@ const Profile = () => {
             
             <div className="relative">
               <img 
-                src={userData.photoURL} 
+                src={userData.photoURL}
                 alt={userData.name}
+                onError={(e) => {
+                  const target = e.currentTarget;
+                  if (target.src !== 'https://i.pravatar.cc/300?img=68') {
+                    target.src = 'https://i.pravatar.cc/300?img=68';
+                  }
+                }}
                 className="w-32 h-32 md:w-40 md:h-40 rounded-full border-4 border-emerald-500 object-cover"
               />
               {isEditing && (
@@ -77,12 +83,12 @@ const Profile = () => {
               )}
             </div>
 
-            <div className="flex-1 text-center md:text-left">
+            <div className="flex-1 text-left">
               {!isEditing ? (
                 <>
                   <h1 className="text-4xl font-bold text-white mb-2">{userData.name}</h1>
                   <p className="text-gray-400 mb-4">{userData.email}</p>
-                  <div className="flex flex-wrap justify-center md:justify-start gap-4 mb-6 text-sm">
+                  <div className="flex flex-wrap justify-start gap-4 mb-6 text-sm">
                     <span className="text-gray-300">{userData.phone}</span>
                     <span className="text-gray-300">{userData.location}</span>
                     <span className="text-gray-300">Joined {userData.joinDate}</span>
