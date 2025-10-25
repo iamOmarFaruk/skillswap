@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import PageTitle from '../components/PageTitle';
@@ -17,6 +17,16 @@ const SkillDetails = () => {
     name: '',
     email: ''
   });
+
+  // Autofill form with logged-in user's info
+  useEffect(() => {
+    if (user) {
+      setFormData({
+        name: user.displayName || '',
+        email: user.email || ''
+      });
+    }
+  }, [user]);
 
   if (!skill) {
     return (
@@ -52,7 +62,7 @@ const SkillDetails = () => {
         {/* Back Button */}
         <button 
           onClick={() => navigate('/')}
-          className="mb-6 text-emerald-500 hover:text-emerald-400 transition flex items-center"
+          className="mb-6 text-emerald-500 hover:text-emerald-400 transition flex items-center cursor-pointer"
         >
           <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -115,7 +125,7 @@ const SkillDetails = () => {
                 </p>
               </div>
 
-              {/* Details */}
+              {/* Details (2x2 grid) */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
                 <div className="bg-slate-900 p-6 rounded-lg border border-slate-700">
                   <h3 className="text-white font-semibold mb-2">Duration</h3>
@@ -132,7 +142,7 @@ const SkillDetails = () => {
                   <p className="text-gray-400">{skill.slotsAvailable ?? 0}</p>
                 </div>
 
-                <div className="bg-slate-900 p-6 rounded-lg border border-slate-700 md:col-span-2">
+                <div className="bg-slate-900 p-6 rounded-lg border border-slate-700">
                   <h3 className="text-white font-semibold mb-2">Availability</h3>
                   <p className="text-gray-400">{skill.availability}</p>
                 </div>
@@ -201,7 +211,7 @@ const SkillDetails = () => {
 
                 <button
                   type="submit"
-                  className="w-full bg-emerald-500 hover:bg-emerald-600 text-white py-3 rounded-lg font-bold text-lg transition"
+                  className="w-full bg-emerald-500 hover:bg-emerald-600 text-white py-3 rounded-lg font-bold text-lg transition cursor-pointer"
                 >
                   Book Now
                 </button>
