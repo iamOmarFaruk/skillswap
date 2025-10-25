@@ -12,6 +12,7 @@ import SkillDetails from './pages/SkillDetails';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import Profile from './pages/Profile';
+import NotFound from './pages/NotFound';
 import { DataProvider } from './context/DataContext';
 import Loader from './components/Loader';
 import ScrollToTop from './components/ScrollToTop';
@@ -40,6 +41,7 @@ function App() {
                 <Route path="/login" element={<Login />} />
                 <Route path="/register" element={<Register />} />
                 <Route path="/profile" element={<Profile />} />
+                <Route path="*" element={<NotFound />} />
               </Routes>
             </Suspense>
           </main>
