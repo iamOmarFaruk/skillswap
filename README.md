@@ -34,36 +34,6 @@ Build and tooling:
 - eslint, @eslint/js, eslint-plugin-react-hooks, eslint-plugin-react-refresh, globals
 - TypeScript types for React DOM usage: @types/react, @types/react-dom
 
-## Getting started
+### Created by Omar Faruk
 
-Install dependencies:
-
-```bash
-npm install
-```
-
-Run locally:
-
-```bash
-npm run dev
-```
-
-Build for production:
-
-```bash
-npm run build
-```
-
-Optional: Preview the production build locally
-
-```bash
-npm run preview
-```
-
----
-
-If you’re exploring the codebase, the main app lives in `src/` with routes under `src/pages`, UI components in `src/components`, and shared context in `src/context`.
-├── App.jsx
-
-└── index.css
 
