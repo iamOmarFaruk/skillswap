@@ -267,31 +267,57 @@ const Home = () => {
             <p className="text-gray-400 text-lg">What our community has to say</p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <Swiper
+            modules={[Autoplay, Pagination]}
+            spaceBetween={32}
+            slidesPerView={1}
+            breakpoints={{
+              768: {
+                slidesPerView: 2,
+              },
+              1024: {
+                slidesPerView: 3,
+              },
+            }}
+            autoplay={{ delay: 5000, disableOnInteraction: false }}
+            pagination={{ 
+              clickable: true,
+              bulletActiveClass: 'swiper-pagination-bullet-active'
+            }}
+            loop={true}
+            className="success-stories-swiper"
+          >
             {[
               { name: 'Sarah Johnson', role: 'Web Developer', img: 32, text: 'I learned web development from David and landed my dream job within 3 months. SkillSwap changed my life!' },
               { name: 'Mike Rodriguez', role: 'Music Teacher', img: 15, text: 'As a guitar instructor, SkillSwap helped me connect with passionate students in my area. It\'s been amazing!' },
-              { name: 'Emily Chen', role: 'Yoga Enthusiast', img: 20, text: 'The yoga sessions I found through SkillSwap have transformed my physical and mental health. Highly recommend!' }
+              { name: 'Emily Chen', role: 'Yoga Enthusiast', img: 20, text: 'The yoga sessions I found through SkillSwap have transformed my physical and mental health. Highly recommend!' },
+              { name: 'James Wilson', role: 'Graphic Designer', img: 45, text: 'Found amazing design mentorship through SkillSwap. The feedback I got helped me land freelance clients immediately!' },
+              { name: 'Lisa Anderson', role: 'Language Learner', img: 28, text: 'Learned Spanish from a native speaker in my area. The personalized approach is so much better than apps!' },
+              { name: 'David Martinez', role: 'Photography Tutor', img: 60, text: 'Teaching photography through SkillSwap has become my main income. Best platform for skill exchange!' },
+              { name: 'Rachel Green', role: 'Business Student', img: 35, text: 'Connected with a marketing professional who mentored me. Got my internship thanks to the skills I learned!' },
+              { name: 'Alex Thompson', role: 'Fitness Trainer', img: 50, text: 'Found clients for my personal training sessions through SkillSwap. Community is amazing and supportive!' }
             ].map((testimonial, index) => (
-              <div key={index} className="bg-slate-900 rounded-xl p-8 border border-slate-700 hover:border-slate-600 transition-colors" data-aos="fade-up" data-aos-delay={index * 100}>
-                <div className="flex text-yellow-400 mb-4 text-lg">
-                  {'★'.repeat(5)}
-                </div>
-                <p className="text-gray-300 mb-6 italic leading-relaxed">"{testimonial.text}"</p>
-                <div className="flex items-center">
-                  <img 
-                    src={`https://i.pravatar.cc/150?img=${testimonial.img}`} 
-                    alt={testimonial.name}
-                    className="w-12 h-12 rounded-full mr-4"
-                  />
-                  <div>
-                    <p className="text-white font-semibold">{testimonial.name}</p>
-                    <p className="text-gray-400 text-sm">{testimonial.role}</p>
+              <SwiperSlide key={index}>
+                <div className="bg-slate-900 rounded-xl p-8 border border-slate-700 hover:border-slate-600 transition-colors h-full flex flex-col" data-aos="fade-up">
+                  <div className="flex text-yellow-400 mb-4 text-lg">
+                    {'★'.repeat(5)}
+                  </div>
+                  <p className="text-gray-300 mb-6 italic leading-relaxed flex-grow">"{testimonial.text}"</p>
+                  <div className="flex items-center">
+                    <img 
+                      src={`https://i.pravatar.cc/150?img=${testimonial.img}`} 
+                      alt={testimonial.name}
+                      className="w-12 h-12 rounded-full mr-4"
+                    />
+                    <div>
+                      <p className="text-white font-semibold">{testimonial.name}</p>
+                      <p className="text-gray-400 text-sm">{testimonial.role}</p>
+                    </div>
                   </div>
                 </div>
-              </div>
+              </SwiperSlide>
             ))}
-          </div>
+          </Swiper>
         </div>
       </section>
 
