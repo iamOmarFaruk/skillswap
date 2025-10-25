@@ -2,6 +2,7 @@ import { useState } from 'react';
 import PageTitle from '../components/PageTitle';
 import { Link } from 'react-router-dom';
 import { useSpring, animated } from '@react-spring/web';
+import { FaGoogle } from 'react-icons/fa';
 
 const Login = () => {
   const [email, setEmail] = useState('');
@@ -24,7 +25,7 @@ const Login = () => {
       <div className="container mx-auto max-w-6xl w-full grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12">
         
         {/* Left Side */}
-        <div className="hidden lg:flex flex-col justify-center" data-aos="fade-right">
+        <div className="hidden lg:flex flex-col justify-center">
           <div className="flex items-center gap-2 mb-6">
             <div className="w-12 h-12 bg-emerald-500 rounded-lg flex items-center justify-center">
               <span className="text-white font-bold text-2xl">S</span>
@@ -43,7 +44,13 @@ const Login = () => {
           
           <div className="space-y-4">
             {['Access to hundreds of local skills', 'Connect with expert instructors', 'Track your learning progress'].map((text, i) => (
-              <div key={i} className="flex items-center gap-4">
+              <div
+                key={i}
+                className="flex items-center gap-4"
+                data-aos="fade-up"
+                data-aos-delay={(i + 1) * 350}
+                data-aos-duration={700}
+              >
                 <div className="w-12 h-12 bg-slate-800 rounded-lg flex items-center justify-center">
                   <svg className="w-6 h-6 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
@@ -116,12 +123,13 @@ const Login = () => {
               </div>
             </div>
 
-            <div className="mt-6 grid grid-cols-2 gap-4">
-              <button className="flex items-center justify-center px-4 py-3 bg-slate-900 border border-slate-700 rounded-lg hover:border-emerald-500 transition">
-                <span className="text-white text-sm font-medium">Google</span>
-              </button>
-              <button className="flex items-center justify-center px-4 py-3 bg-slate-900 border border-slate-700 rounded-lg hover:border-emerald-500 transition">
-                <span className="text-white text-sm font-medium">Facebook</span>
+            <div className="mt-6 grid grid-cols-1 gap-4">
+              <button
+                aria-label="Login with Google"
+                className="w-full px-4 py-3 rounded-lg font-semibold text-base transition flex items-center justify-center gap-3 text-gray-300 hover:text-white hover:bg-slate-800 border border-slate-700"
+              >
+                <FaGoogle className="w-5 h-5" aria-hidden="true" />
+                <span>Login with Google</span>
               </button>
             </div>
           </div>

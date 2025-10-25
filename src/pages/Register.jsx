@@ -2,6 +2,7 @@ import { useState } from 'react';
 import PageTitle from '../components/PageTitle';
 import { Link } from 'react-router-dom';
 import { useSpring, animated } from '@react-spring/web';
+import { FaGoogle } from 'react-icons/fa';
 
 const Register = () => {
   const [fullName, setFullName] = useState('');
@@ -150,12 +151,13 @@ const Register = () => {
               </div>
             </div>
 
-            <div className="mt-6 grid grid-cols-2 gap-4">
-              <button className="flex items-center justify-center px-4 py-3 bg-slate-900 border border-slate-700 rounded-lg hover:border-emerald-500 transition">
-                <span className="text-white text-sm font-medium">Google</span>
-              </button>
-              <button className="flex items-center justify-center px-4 py-3 bg-slate-900 border border-slate-700 rounded-lg hover:border-emerald-500 transition">
-                <span className="text-white text-sm font-medium">Facebook</span>
+            <div className="mt-6 grid grid-cols-1 gap-4">
+              <button
+                aria-label="Sign up with Google"
+                className="w-full px-4 py-3 rounded-lg font-semibold text-base transition flex items-center justify-center gap-3 text-gray-300 hover:text-white hover:bg-slate-800 border border-slate-700"
+              >
+                <FaGoogle className="w-5 h-5" aria-hidden="true" />
+                <span>Sign up with Google</span>
               </button>
             </div>
           </div>
