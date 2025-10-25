@@ -28,12 +28,6 @@ A modern, responsive web application that connects people who want to learn new 
 - **React Spring** - Spring animations
 - **React Hot Toast** - Toast notifications
 
-## Color Scheme
-
-- Primary: Emerald (emerald-500)
-- Background: Slate (slate-900, slate-800)
-- Text: White, Gray shades
-- Accents: Yellow (ratings), Red (errors)
 
 ## Getting Started
 
