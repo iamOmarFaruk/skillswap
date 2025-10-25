@@ -183,7 +183,7 @@ const Login = () => {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full bg-emerald-500 hover:bg-emerald-600 disabled:opacity-70 disabled:cursor-not-allowed text-white py-3 rounded-lg font-bold text-lg transition"
+              className="w-full bg-emerald-500 hover:bg-emerald-600 disabled:opacity-70 disabled:cursor-not-allowed text-white py-3 rounded-lg font-bold text-lg transition cursor-pointer"
             >
               {submitting ? 'Logging in...' : 'Login'}
             </button>
@@ -204,7 +204,7 @@ const Login = () => {
                 aria-label="Login with Google"
                 onClick={handleGoogle}
                 disabled={submitting}
-                className="w-full px-4 py-3 rounded-lg font-semibold text-base transition flex items-center justify-center gap-3 text-gray-300 hover:text-white hover:bg-slate-800 border border-slate-700 disabled:opacity-70 disabled:cursor-not-allowed"
+                className="w-full px-4 py-3 rounded-lg font-semibold text-base transition flex items-center justify-center gap-3 text-gray-300 hover:text-white hover:bg-slate-800 border border-slate-700 disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
               >
                 <FaGoogle className="w-5 h-5" aria-hidden="true" />
                 <span>Login with Google</span>

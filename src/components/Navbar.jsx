@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import toast from 'react-hot-toast';
 
 const Navbar = () => {
   const { user, logout } = useAuth();
@@ -9,10 +10,16 @@ const Navbar = () => {
   const [isVisible, setIsVisible] = useState(true);
   const [lastScrollY, setLastScrollY] = useState(0);
   const location = useLocation();
+  const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
   
-  const handleLogout = () => {
-    logout();
+  const openLogoutConfirm = () => setShowLogoutConfirm(true);
+  const closeLogoutConfirm = () => setShowLogoutConfirm(false);
+  
+  const handleLogout = async () => {
+    await logout();
     setMobileOpen(false);
+    closeLogoutConfirm();
+    toast.success('Logged out successfully');
   };
 
   useEffect(() => {
@@ -40,7 +47,20 @@ const Navbar = () => {
     };
   }, [lastScrollY]);
 
+  // Close logout modal on ESC key
+  useEffect(() => {
+    if (!showLogoutConfirm) return;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        closeLogoutConfirm();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [showLogoutConfirm]);
+
   return (
+    <>
     <nav 
       className={`bg-slate-900 border-b border-slate-800 fixed top-0 left-0 right-0 z-50 shadow-lg py-2 transition-transform duration-300 ${
         isVisible ? 'translate-y-0' : '-translate-y-full'
@@ -107,9 +127,29 @@ const Navbar = () => {
                 >
                   My Profile
                 </Link>
+                {/* Avatar with DaisyUI tooltip showing display name */}
+                <Link
+                  to="/profile"
+                  className="tooltip tooltip-bottom"
+                  data-tip={user?.displayName || 'Profile'}
+                  aria-label={user?.displayName || 'Profile'}
+                >
+                  {user?.photoURL ? (
+                    <img
+                      src={user.photoURL}
+                      alt={user?.displayName || 'User avatar'}
+                      className="w-9 h-9 rounded-full ring-2 ring-emerald-500/30 object-cover"
+                      referrerPolicy="no-referrer"
+                    />
+                  ) : (
+                    <div className="w-9 h-9 rounded-full bg-emerald-600 text-white flex items-center justify-center font-semibold">
+                      {(user?.displayName?.[0] || 'U').toUpperCase()}
+                    </div>
+                  )}
+                </Link>
                 <button
-                  onClick={handleLogout}
-                  className="font-medium text-gray-300 hover:text-white px-3 py-2 rounded-lg hover:bg-slate-800 transition-all duration-300"
+                  onClick={openLogoutConfirm}
+                  className="font-semibold transition-all duration-300 px-4 py-2 rounded-lg shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 bg-emerald-500 text-white hover:bg-emerald-600 cursor-pointer"
                 >
                   Logout
                 </button>
@@ -193,8 +233,8 @@ const Navbar = () => {
                   My Profile
                 </Link>
                 <button
-                  onClick={handleLogout}
-                  className="text-left block font-medium px-4 py-3 rounded-xl text-gray-300 hover:text-white hover:bg-slate-800 transition-all duration-300 ring-1 ring-slate-800/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                  onClick={openLogoutConfirm}
+                  className="text-left block font-medium px-4 py-3 rounded-xl text-gray-300 hover:text-white hover:bg-slate-800 transition-all duration-300 ring-1 ring-slate-800/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 cursor-pointer"
                 >
                   Logout
                 </button>
@@ -203,6 +243,39 @@ const Navbar = () => {
         </div>
       </div>
     </nav>
+    {showLogoutConfirm && (
+      <div
+        className="fixed inset-0 z-[60] flex items-center justify-center bg-black/80 p-4"
+        onClick={closeLogoutConfirm}
+        aria-modal="true"
+        role="dialog"
+      >
+        <div
+          className="bg-slate-900 border border-slate-800 rounded-xl shadow-xl w-full max-w-md mx-4"
+          onClick={(e) => e.stopPropagation()}
+        >
+          <div className="p-5">
+            <h3 className="text-white text-lg font-semibold">Confirm Logout</h3>
+            <p className="text-gray-300 mt-2">Are you sure you want to log out?</p>
+            <div className="mt-5 flex justify-end gap-3">
+              <button
+                onClick={closeLogoutConfirm}
+                className="px-4 py-2 rounded-lg bg-slate-800 text-gray-200 hover:bg-slate-700 transition-colors cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={handleLogout}
+                className="px-4 py-2 rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 transition-colors cursor-pointer"
+              >
+                Yes, Logout
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    )}
+    </>
   );
 };
 
