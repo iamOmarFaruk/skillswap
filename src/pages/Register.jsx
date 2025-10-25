@@ -30,6 +30,24 @@ const Register = () => {
     to: { opacity: 1, transform: 'translateY(0px)' }
   });
 
+  const mapFirebaseRegisterError = (error) => {
+    const code = error?.code || '';
+    switch (code) {
+      case 'auth/invalid-email':
+        return { email: 'Please enter a valid email address' };
+      case 'auth/email-already-in-use':
+        return { email: 'An account already exists with this email' };
+      case 'auth/weak-password':
+        return { password: 'Password must be at least 6 characters' };
+      case 'auth/operation-not-allowed':
+        return { form: 'Email/password accounts are disabled. Contact support.' };
+      case 'auth/network-request-failed':
+        return { form: 'Network error. Check your connection and try again.' };
+      default:
+        return { form: 'Unable to create account. Please try again.' };
+    }
+  };
+
   const validateForm = () => {
     const newErrors = {};
 
@@ -85,7 +103,7 @@ const Register = () => {
       toast.success('Account created');
       navigate(redirectTo, { replace: true });
     } catch (err) {
-      toast.error(err?.message || 'Registration failed');
+      setErrors((prev) => ({ ...prev, ...mapFirebaseRegisterError(err) }));
     } finally {
       setSubmitting(false);
     }
@@ -98,7 +116,7 @@ const Register = () => {
       toast.success('Signed up with Google');
       navigate(redirectTo, { replace: true });
     } catch (err) {
-      toast.error(err?.message || 'Google sign-in failed');
+      setErrors((prev) => ({ ...prev, form: 'Google sign-in failed. Please try again.' }));
     } finally {
       setSubmitting(false);
     }
@@ -146,6 +164,11 @@ const Register = () => {
           <h2 className="text-3xl font-bold text-white mb-6">Create Your Account</h2>
           
           <form onSubmit={handleSubmit} className="space-y-6">
+            {errors.form && (
+              <div className="rounded-lg border border-red-500/40 bg-red-500/10 px-4 py-3 text-red-300">
+                {errors.form}
+              </div>
+            )}
             <div>
               <label className="block text-gray-300 mb-2 font-medium">
                 Full Name

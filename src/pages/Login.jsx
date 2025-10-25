@@ -26,6 +26,28 @@ const Login = () => {
     to: { opacity: 1, transform: 'translateY(0px)' }
   });
 
+  const mapFirebaseLoginError = (error) => {
+    const code = error?.code || '';
+    switch (code) {
+      case 'auth/invalid-email':
+        return { email: 'Please enter a valid email address' };
+      case 'auth/user-disabled':
+        return { form: 'This account has been disabled. Contact support.' };
+      case 'auth/user-not-found':
+        return { email: 'No account found with this email' };
+      case 'auth/wrong-password':
+        return { password: 'Incorrect password' };
+      case 'auth/invalid-credential':
+        return { form: 'Invalid email or password' };
+      case 'auth/too-many-requests':
+        return { form: 'Too many attempts. Please try again later.' };
+      case 'auth/network-request-failed':
+        return { form: 'Network error. Check your connection and try again.' };
+      default:
+        return { form: 'Unable to log in. Please try again.' };
+    }
+  };
+
   const validateForm = () => {
     const newErrors = {};
 
@@ -58,7 +80,7 @@ const Login = () => {
       toast.success('Logged in successfully');
       navigate(redirectTo, { replace: true });
     } catch (err) {
-      toast.error(err?.message || 'Login failed');
+      setErrors((prev) => ({ ...prev, ...mapFirebaseLoginError(err) }));
     } finally {
       setSubmitting(false);
     }
@@ -71,7 +93,7 @@ const Login = () => {
       toast.success('Logged in with Google');
       navigate(redirectTo, { replace: true });
     } catch (err) {
-      toast.error(err?.message || 'Google sign-in failed');
+      setErrors((prev) => ({ ...prev, form: 'Google sign-in failed. Please try again.' }));
     } finally {
       setSubmitting(false);
     }
@@ -125,6 +147,11 @@ const Login = () => {
           <h2 className="text-3xl font-bold text-white mb-6">Login to Your Account</h2>
           
           <form onSubmit={handleSubmit} className="space-y-6">
+            {errors.form && (
+              <div className="rounded-lg border border-red-500/40 bg-red-500/10 px-4 py-3 text-red-300">
+                {errors.form}
+              </div>
+            )}
             <div>
               <label className="block text-gray-300 mb-2 font-medium">
                 Email Address
