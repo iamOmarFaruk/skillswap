@@ -229,7 +229,7 @@ const Login = () => {
                   const emailParam = email ? `?email=${encodeURIComponent(email)}` : '';
                   navigate(`/forgot-password${emailParam}`, { state: { email } });
                 }}
-                className="text-emerald-500 hover:text-emerald-400 text-sm transition"
+                className="text-emerald-500 hover:text-emerald-400 text-sm transition cursor-pointer"
               >
                 Forgot password?
               </button>
