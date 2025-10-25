@@ -77,7 +77,7 @@ const Login = () => {
   return (
     <div className="min-h-screen bg-slate-900 flex items-center justify-center py-8 md:py-12 px-4">
       <PageTitle title="Login" />
-      <div className="container mx-auto max-w-6xl w-full grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl w-full grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12">
         
         {/* Left Side */}
         <div className="hidden lg:flex flex-col justify-center">
@@ -118,7 +118,7 @@ const Login = () => {
         </div>
 
         {/* Right Side - Form */}
-        <animated.div style={formAnimation} className="bg-slate-800 rounded-2xl p-8 md:p-12 border border-slate-700">
+        <animated.div style={formAnimation} className="bg-slate-800 rounded-2xl p-8 md:p-12 border border-slate-700 w-full max-w-md mx-auto lg:ml-auto lg:mr-0 overflow-hidden">
           <h2 className="text-3xl font-bold text-white mb-6">Login to Your Account</h2>
           
           <form onSubmit={handleSubmit} className="space-y-6">

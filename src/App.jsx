@@ -19,6 +19,7 @@ import Loader from './components/Loader';
 import ScrollToTop from './components/ScrollToTop';
 import ProtectedRoute from './routes/ProtectedRoute';
 import RequireAuth from './routes/RequireAuth';
+import RedirectIfAuth from './routes/RedirectIfAuth';
 
 function App() {
   const { loading } = useAuth();
@@ -62,8 +63,22 @@ function App() {
                     </ProtectedRoute>
                   }
                 />
-                <Route path="/login" element={<Login />} />
-                <Route path="/register" element={<Register />} />
+                <Route
+                  path="/login"
+                  element={
+                    <RedirectIfAuth>
+                      <Login />
+                    </RedirectIfAuth>
+                  }
+                />
+                <Route
+                  path="/register"
+                  element={
+                    <RedirectIfAuth>
+                      <Register />
+                    </RedirectIfAuth>
+                  }
+                />
                 <Route
                   path="/profile"
                   element={
