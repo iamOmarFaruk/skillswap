@@ -38,7 +38,7 @@ const Register = () => {
       case 'auth/email-already-in-use':
         return { email: 'An account already exists with this email' };
       case 'auth/weak-password':
-        return { password: 'Password must be at least 6 characters' };
+        return { password: 'Password must be at least 6 characters and include uppercase and lowercase letters' };
       case 'auth/operation-not-allowed':
         return { form: 'Email/password accounts are disabled. Contact support.' };
       case 'auth/network-request-failed':
@@ -70,6 +70,12 @@ const Register = () => {
       newErrors.password = 'Password is required';
     } else if (password.length < 6) {
       newErrors.password = 'Password must be at least 6 characters';
+    } else {
+      const hasUppercase = /[A-Z]/.test(password);
+      const hasLowercase = /[a-z]/.test(password);
+      if (!hasUppercase || !hasLowercase) {
+        newErrors.password = 'Password must include at least one uppercase and one lowercase letter';
+      }
     }
 
     // Confirm Password validation
@@ -344,7 +350,7 @@ const Register = () => {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full bg-emerald-500 hover:bg-emerald-600 disabled:opacity-70 disabled:cursor-not-allowed text-white py-3 rounded-lg font-bold text-lg transition"
+              className="w-full bg-emerald-500 hover:bg-emerald-600 disabled:opacity-70 disabled:cursor-not-allowed text-white py-3 rounded-lg font-bold text-lg transition cursor-pointer"
             >
               {submitting ? 'Creating account...' : 'Create Account'}
             </button>
@@ -365,7 +371,7 @@ const Register = () => {
                 aria-label="Sign up with Google"
                 onClick={handleGoogle}
                 disabled={submitting}
-                className="w-full px-4 py-3 rounded-lg font-semibold text-base transition flex items-center justify-center gap-3 text-gray-300 hover:text-white hover:bg-slate-800 border border-slate-700 disabled:opacity-70 disabled:cursor-not-allowed"
+                className="w-full px-4 py-3 rounded-lg font-semibold text-base transition flex items-center justify-center gap-3 text-gray-300 hover:text-white hover:bg-slate-800 border border-slate-700 disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
               >
                 <FaGoogle className="w-5 h-5" aria-hidden="true" />
                 <span>Sign up with Google</span>
