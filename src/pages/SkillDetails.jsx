@@ -1,13 +1,15 @@
 import { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
-import { skillsData } from '../data/skillsData';
 import PageTitle from '../components/PageTitle';
+import { useData } from '../context/DataContext';
 
 const SkillDetails = () => {
   const { id } = useParams();
   const navigate = useNavigate();
-  const skill = skillsData.find(s => s.id === parseInt(id));
+  const data = useData();
+  const skills = data.skills.read();
+  const skill = skills.find(s => s.id === parseInt(id));
 
   const [formData, setFormData] = useState({
     name: '',
@@ -32,17 +34,11 @@ const SkillDetails = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    
     if (!formData.name || !formData.email) {
       toast.error('Please fill in all fields');
       return;
     }
-
-    toast.success(`🎉 Session booked with ${skill.instructor}!`, {
-      duration: 4000,
-    });
-
-    // Reset form
+    toast.success(`🎉 Session booked with ${skill.instructor}!`, { duration: 4000 });
     setFormData({ name: '', email: '' });
   };
 

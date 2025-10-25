@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "title": "Learn New Skills Locally",
+    "focus": "Skills",
+    "subtitle": "Connect with expert instructors in your community",
+    "image": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1200&h=600&fit=crop"
+  },
+  {
+    "id": 2,
+    "title": "Share Your Expertise",
+    "focus": "Expertise",
+    "subtitle": "Teach what you love and earn while doing it",
+    "image": "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=1200&h=600&fit=crop"
+  },
+  {
+    "id": 3,
+    "title": "Build Your Community",
+    "focus": "Community",
+    "subtitle": "Exchange skills, make connections, grow together",
+    "image": "https://images.unsplash.com/photo-1531482615713-2afd69097998?w=1200&h=600&fit=crop"
+  }
+]

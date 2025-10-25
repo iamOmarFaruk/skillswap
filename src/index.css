@@ -64,3 +64,6 @@
 .aos-animate {
   transition: all 300ms ease-in-out !important;
 }
+
+/* Added for Loader component */
+@keyframes spin { to { transform: rotate(360deg) } }

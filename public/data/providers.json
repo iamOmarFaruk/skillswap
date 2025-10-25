@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "name": "David Chen",
+    "image": "https://i.pravatar.cc/150?img=33",
+    "specialty": "Web Development",
+    "rating": 5.0,
+    "students": 203,
+    "skills": "React, JavaScript, Node.js"
+  },
+  {
+    "id": 2,
+    "name": "Michael Johnson",
+    "image": "https://i.pravatar.cc/150?img=12",
+    "specialty": "Music",
+    "rating": 4.9,
+    "students": 127,
+    "skills": "Guitar, Music Theory, Bass"
+  },
+  {
+    "id": 3,
+    "name": "Alex Thompson",
+    "image": "https://i.pravatar.cc/150?img=11",
+    "specialty": "Fitness",
+    "rating": 4.9,
+    "students": 178,
+    "skills": "Personal Training, Nutrition"
+  },
+  {
+    "id": 4,
+    "name": "James Anderson",
+    "image": "https://i.pravatar.cc/150?img=13",
+    "specialty": "Photography",
+    "rating": 4.9,
+    "students": 94,
+    "skills": "DSLR, Editing, Composition"
+  }
+]
