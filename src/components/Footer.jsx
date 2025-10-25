@@ -43,7 +43,7 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="relative bg-slate-950 border-t border-slate-800 mt-12 md:mt-16">
+    <footer className="relative bg-slate-950 mt-12 md:mt-16">
       {/* Soft connection pattern background */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
         <svg className="absolute inset-0 h-full w-full opacity-[0.06]" viewBox="0 0 1200 600" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -177,8 +177,42 @@ const Footer = () => {
           </div>
         </div>
 
+        {/* Creative divider with center groove and soft fades */}
+        <div className="my-10">
+          <svg
+            viewBox="0 0 1200 32"
+            preserveAspectRatio="none"
+            className="block w-full h-8"
+            aria-hidden="true"
+          >
+            <defs>
+              <linearGradient id="lineFade" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stopColor="#475569" stopOpacity="0" />
+                <stop offset="0.08" stopColor="#475569" stopOpacity="0.7" />
+                <stop offset="0.92" stopColor="#475569" stopOpacity="0.7" />
+                <stop offset="1" stopColor="#475569" stopOpacity="0" />
+              </linearGradient>
+              <radialGradient id="notchShadow" cx="600" cy="16" r="90" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stopColor="#000" stopOpacity="0.35" />
+                <stop offset="1" stopColor="#000" stopOpacity="0" />
+              </radialGradient>
+              <mask id="centerGap" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse">
+                <rect x="0" y="0" width="1200" height="32" fill="white" />
+                {/* center groove cut-out */}
+                <path d="M560 16 Q600 28 640 16 L640 32 L560 32 Z" fill="black" />
+              </mask>
+            </defs>
+
+            <g mask="url(#centerGap)">
+              <path d="M0 16 H1200" stroke="url(#lineFade)" strokeWidth="1.6" />
+            </g>
+            {/* subtle shadow to accent the groove */}
+            <path d="M560 16 Q600 28 640 16" fill="url(#notchShadow)" opacity="0.7" />
+          </svg>
+        </div>
+
         {/* Copyright */}
-        <div className="border-t border-slate-800 mt-10 pt-10 text-center">
+        <div className="text-center">
           <p className="text-gray-400">© {currentYear} SkillSwap. All rights reserved.</p>
         </div>
       </div>
