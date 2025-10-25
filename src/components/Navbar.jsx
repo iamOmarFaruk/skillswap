@@ -58,8 +58,8 @@ const Navbar = () => {
           
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2 group">
-            <div className="w-10 h-10 bg-emerald-500 rounded-lg flex items-center justify-center group-hover:bg-emerald-600 transition-all duration-300 group-hover:scale-105">
-              <span className="text-white font-bold text-xl">S</span>
+            <div className="w-10 h-10 bg-emerald-500 rounded-lg flex items-center justify-center origin-center transform-gpu group-hover:bg-emerald-600 transition-transform duration-500 ease-out group-hover:rotate-12 group-hover:scale-105">
+              <span className="text-white font-bold text-xl origin-center transform-gpu transition-transform duration-500 ease-out group-hover:-rotate-12">S</span>
             </div>
             <span className="text-xl font-bold text-white">
               Skill<span className="text-emerald-500">Swap</span>
@@ -67,7 +67,7 @@ const Navbar = () => {
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-2">
+          <div className="hidden md:flex items-center gap-4 lg:gap-6">
             <Link
               to="/"
               className={`font-medium transition-all duration-300 px-3 py-2 rounded-lg ${
